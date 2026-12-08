@@ -82,35 +82,6 @@ class DiagramStyle:
 
 DEFAULT_STYLE = DiagramStyle()
 
-_DEFAULT_CAPTIONS: dict[str, str] = {
-    "BC": (
-        r"$\mathbf{Figura\ 1.}$ Fluxo conceitual da transição de métodos diretos "
-        r"para métodos iterativos estacionários na resolução de $A\mathbf{x}=\mathbf{b}$. "
-        r"Métodos diretos encerram em número finito de operações (sujeitos a "
-        r"arredondamento em ponto flutuante), ao passo que métodos iterativos "
-        r"constroem $\{\mathbf{x}^{(k)}\}_{k \geq 0}$ a partir de $\mathbf{x}^{(0)}$ "
-        r"mediante partição $A = B - C$ ($B$ invertível) e decomposição aditiva "
-        r"$A = D - L - U$ (convenção das lâminas: $-L$ e $-U$ denotam as partes "
-        r"estritamente triangulares inferior e superior de $A$). Na prática, "
-        r"interrompe-se o refinamento por tolerância $\epsilon > 0$; assintoticamente, "
-        r"$\mathbf{x}^{(k)} \to \mathbf{x}$ para todo $\mathbf{x}^{(0)}$ se, e "
-        r"somente se, $\rho(R) < 1$."
-    ),
-    "MN": (
-        r"$\mathbf{Figura\ 1.}$ Fluxo conceitual da transição de métodos diretos "
-        r"para métodos iterativos estacionários na resolução de $A\mathbf{x}=\mathbf{b}$. "
-        r"Métodos diretos encerram em número finito de operações (sujeitos a "
-        r"arredondamento em ponto flutuante), ao passo que métodos iterativos "
-        r"constroem $\{\mathbf{x}^{(k)}\}_{k \geq 0}$ a partir de $\mathbf{x}^{(0)}$ "
-        r"mediante partição $A = M - N$ ($M$ invertível) e decomposição aditiva "
-        r"$A = D - L - U$ (onde $-L$ e $-U$ denotam as partes estritamente "
-        r"triangulares inferior e superior de $A$). Na prática, interrompe-se o "
-        r"refinamento por tolerância $\epsilon > 0$; assintoticamente, "
-        r"$\mathbf{x}^{(k)} \to \mathbf{x}$ para todo $\mathbf{x}^{(0)}$ se, e "
-        r"somente se, $\rho(R) < 1$."
-    ),
-}
-
 
 # ---------------------------------------------------------------------------
 # Primitivas vetoriais minimalistas
@@ -362,82 +333,6 @@ def _draw_matrix_glyph(
         )
 
 
-def _draw_wrapped_caption(
-    ax: Axes,
-    x_left: float,
-    y_top: float,
-    max_width_in: float,
-    text: str,
-    *,
-    fontsize: float,
-    color: str,
-    line_spacing: float = 1.38,
-) -> None:
-    """Quebra a legenda editorial em linhas respeitando largura exata em polegadas."""
-    fig = ax.figure
-    # Garante renderer inicializado para medir largura real dos glifos/mathtext
-    fig.canvas.draw()
-    renderer = fig.canvas.get_renderer()
-    dpi = fig.dpi
-    max_px = max_width_in * dpi
-
-    # Tokeniza preservando expressões matemáticas delimitadas por $...$
-    tokens: list[str] = []
-    buf: list[str] = []
-    in_math = False
-    for ch in text:
-        if ch == "$":
-            in_math = not in_math
-            buf.append(ch)
-        elif ch == " " and not in_math:
-            if buf:
-                tokens.append("".join(buf))
-                buf = []
-        else:
-            buf.append(ch)
-    if buf:
-        tokens.append("".join(buf))
-
-    probe = ax.text(
-        x_left,
-        y_top,
-        "",
-        fontsize=fontsize,
-        color=color,
-        ha="left",
-        va="top",
-        alpha=0.0,
-    )
-
-    lines: list[str] = []
-    current = ""
-    for tok in tokens:
-        candidate = f"{current} {tok}".strip()
-        probe.set_text(candidate)
-        bbox = probe.get_window_extent(renderer=renderer)
-        if bbox.width <= max_px or not current:
-            current = candidate
-        else:
-            lines.append(current)
-            current = tok
-    if current:
-        lines.append(current)
-    probe.remove()
-
-    dy = (fontsize / 72.0) * line_spacing
-    for i, line in enumerate(lines):
-        ax.text(
-            x_left,
-            y_top - i * dy,
-            line,
-            ha="left",
-            va="top",
-            fontsize=fontsize,
-            color=color,
-            zorder=4,
-        )
-
-
 def _build_rc_overrides(style: DiagramStyle) -> dict[str, object]:
     """Retorna o dicionário de rcParams isolado (sem poluir o estado global)."""
     return {
@@ -465,8 +360,6 @@ class _VerticalLayout:
     """Cotas verticais pré-verificadas para garantir respiro sem sobreposição."""
 
     fig_h: float
-    caption_top: float
-    bottom_rule: float
     b5_y: float
     b5_h: float
     b4_y: float
@@ -477,24 +370,12 @@ class _VerticalLayout:
     b2_h: float
     b1_y: float
     b1_h: float
-    header_sub_rule: float
-    header_top_rule: float
 
 
-def _compute_vertical_layout(show_caption: bool) -> _VerticalLayout:
-    """Calcula de baixo para cima cada faixa com espaçamentos rigorosos."""
-    if show_caption:
-        bottom_margin = 0.20
-        caption_h = 0.62
-        caption_gap = 0.12
-        bottom_rule = bottom_margin + caption_h + caption_gap
-        caption_top = bottom_rule - caption_gap
-        b5_y = bottom_rule + 0.20
-    else:
-        bottom_rule = 0.22
-        caption_top = 0.0
-        b5_y = bottom_rule + 0.18
-
+def _compute_vertical_layout() -> _VerticalLayout:
+    """Calcula de baixo para cima cada faixa do diagrama com margens simétricas."""
+    margin_y = 0.24
+    b5_y = margin_y
     b5_h = 2.02  # Jacobi & Gauss-Seidel (matricial + escalar com somatórios amplos)
     gap_45 = 0.40  # forquilha de instanciação
     b4_y = b5_y + b5_h + gap_45
@@ -508,14 +389,10 @@ def _compute_vertical_layout(show_caption: bool) -> _VerticalLayout:
     gap_12 = 0.42  # forquilha de Ax = b
     b1_y = b2_y + b2_h + gap_12
     b1_h = 0.78  # Problema alvo Ax = b
-    header_sub_rule = b1_y + b1_h + 0.24
-    header_top_rule = header_sub_rule + 0.27
-    fig_h = header_top_rule + 0.22
+    fig_h = b1_y + b1_h + margin_y
 
     return _VerticalLayout(
         fig_h=fig_h,
-        caption_top=caption_top,
-        bottom_rule=bottom_rule,
         b5_y=b5_y,
         b5_h=b5_h,
         b4_y=b4_y,
@@ -526,29 +403,18 @@ def _compute_vertical_layout(show_caption: bool) -> _VerticalLayout:
         b2_h=b2_h,
         b1_y=b1_y,
         b1_h=b1_h,
-        header_sub_rule=header_sub_rule,
-        header_top_rule=header_top_rule,
     )
 
 
 def build_diagram_figure(
     *,
-    show_caption: bool = True,
-    caption: str | None = None,
     splitting_notation: Literal["BC", "MN"] = "BC",
     style: DiagramStyle = DEFAULT_STYLE,
 ) -> Figure:
-    """Constrói e retorna a figura Matplotlib do fluxograma conceitual.
+    """Constrói e retorna a figura Matplotlib contendo somente o diagrama.
 
     Parâmetros
     ----------
-    show_caption : bool, opcional
-        Se True (padrão), inclui a legenda editorial *Figura 1.* no rodapé.
-        Defina como False ao reutilizar o PDF dentro de ``\\begin{figure}``
-        com ``\\caption{...}`` nativo em LaTeX.
-    caption : str | None, opcional
-        Texto customizado da legenda (aceita mathtext/LaTeX). Quando None,
-        emprega a legenda padrão coerente com ``splitting_notation``.
     splitting_notation : {'BC', 'MN'}, opcional
         Convenção algébrica da partição linear geral:
         - ``'BC'`` (padrão): $A = B - C$, conforme as lâminas da disciplina.
@@ -569,7 +435,7 @@ def build_diagram_figure(
     rc_overrides = _build_rc_overrides(style)
 
     W = style.fig_width
-    ly = _compute_vertical_layout(show_caption=show_caption)
+    ly = _compute_vertical_layout()
     H = ly.fig_h
 
     with plt.rc_context(rc_overrides):
@@ -593,51 +459,11 @@ def build_diagram_figure(
         )
 
         # Grade horizontal principal (em polegadas)
-        x_margin_l = 0.24
         x_stage_r = 1.24
         x_left = 1.44
         x_right = 9.36
         main_w = x_right - x_left  # 7.92 in
         x_mid = 0.5 * (x_left + x_right)  # 5.40 in
-
-        # -------------------------------------------------------------------
-        # Cabeçalho editorial minimalista (estilo periódico 1980–1990)
-        # -------------------------------------------------------------------
-        ax.plot(
-            [x_margin_l, x_right],
-            [ly.header_top_rule, ly.header_top_rule],
-            color=style.ink_black,
-            linewidth=0.90,
-            solid_capstyle="butt",
-        )
-        y_hdr_mid = 0.5 * (ly.header_top_rule + ly.header_sub_rule)
-        ax.text(
-            x_margin_l,
-            y_hdr_mid,
-            "SISTEMAS LINEARES   ·   TRANSIÇÃO DE MÉTODOS DIRETOS PARA ITERATIVOS",
-            ha="left",
-            va="center",
-            fontsize=7.3,
-            fontweight="bold",
-            color=style.ink_dark,
-        )
-        ax.text(
-            x_right,
-            y_hdr_mid,
-            "Decomposições de A: Jacobi e Gauss–Seidel",
-            ha="right",
-            va="center",
-            fontsize=7.4,
-            fontstyle="italic",
-            color=style.ink_light,
-        )
-        ax.plot(
-            [x_margin_l, x_right],
-            [ly.header_sub_rule, ly.header_sub_rule],
-            color=style.rule_subtle,
-            linewidth=style.lw_hairline,
-            solid_capstyle="butt",
-        )
 
         # -------------------------------------------------------------------
         # FAIXA I — Problema Alvo: Ax = b
@@ -1513,30 +1339,6 @@ def build_diagram_figure(
             style=style,
         )
 
-        # -------------------------------------------------------------------
-        # Fio inferior e legenda editorial (padrão Figure 1)
-        # -------------------------------------------------------------------
-        ax.plot(
-            [x_margin_l, x_right],
-            [ly.bottom_rule, ly.bottom_rule],
-            color=style.ink_black,
-            linewidth=0.65,
-            solid_capstyle="butt",
-        )
-
-        if show_caption:
-            cap_text = caption if caption is not None else _DEFAULT_CAPTIONS[splitting_notation]
-            _draw_wrapped_caption(
-                ax,
-                x_left=x_margin_l,
-                y_top=ly.caption_top,
-                max_width_in=x_right - x_margin_l,
-                text=cap_text,
-                fontsize=7.85,
-                color=style.ink_dark,
-                line_spacing=1.38,
-            )
-
         return fig
 
 
@@ -1790,8 +1592,6 @@ def generate_iterative_methods_diagram(
     output_dir: str | Path = "./figures",
     stem: str = "iterative_methods_flow",
     formats: tuple[str, ...] = ("svg", "pdf"),
-    show_caption: bool = True,
-    caption: str | None = None,
     splitting_notation: Literal["BC", "MN"] = "BC",
     show: bool = True,
     verbose: bool = True,
@@ -1808,10 +1608,6 @@ def generate_iterative_methods_diagram(
         Nome-base dos arquivos sem extensão (padrão: ``'iterative_methods_flow'``).
     formats : tuple[str, ...], opcional
         Extensões vetoriais a gerar (padrão: ``('svg', 'pdf')``).
-    show_caption : bool, opcional
-        Inclui a legenda editorial *Figura 1.* no rodapé (padrão: True).
-    caption : str | None, opcional
-        Legenda customizada opcional.
     splitting_notation : {'BC', 'MN'}, opcional
         Convenção da partição linear geral: ``'BC'`` ($A=B-C$, lâminas) ou
         ``'MN'`` ($A=M-N$, literatura).
@@ -1833,8 +1629,6 @@ def generate_iterative_methods_diagram(
     saved: dict[str, Path] = {}
     with plt.rc_context(_build_rc_overrides(style)):
         fig = build_diagram_figure(
-            show_caption=show_caption,
-            caption=caption,
             splitting_notation=splitting_notation,
             style=style,
         )
@@ -1870,11 +1664,9 @@ def generate_iterative_methods_diagram(
         if "svg" in saved:
             _display_svg_inline(saved["svg"])
         else:
-            from IPython.display import Image, display  # type: ignore[import-not-found]
+            from IPython.display import display  # type: ignore[import-not-found]
 
             fallback = build_diagram_figure(
-                show_caption=show_caption,
-                caption=caption,
                 splitting_notation=splitting_notation,
                 style=style,
             )
