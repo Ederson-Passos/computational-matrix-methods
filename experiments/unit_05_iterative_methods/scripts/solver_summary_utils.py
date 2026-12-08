@@ -125,3 +125,55 @@ def display_iterative_summary(
     if caption:
         cap_tex = _normalize_caption_math(caption)
         display(Math(r"\scriptstyle " + cap_tex))
+
+
+def display_construction_residuals(
+    residual_rj: np.ndarray,
+    residual_rgs: np.ndarray,
+    *,
+    err_sig_digits: int = 5,
+    caption: str | None = None,
+) -> None:
+    """
+    Exibe de forma minimalista em LaTeX o maior erro absoluto das matrizes
+    residuais de construção de R_J e R_GS.
+    """
+    res_rj = np.asarray(residual_rj, dtype=np.float64)
+    res_rgs = np.asarray(residual_rgs, dtype=np.float64)
+
+    if res_rj.ndim != 2 or res_rj.shape[0] != res_rj.shape[1]:
+        raise ValueError(f"Esperada matriz quadrada para residual_rj; recebido {res_rj.shape}.")
+    if res_rgs.ndim != 2 or res_rgs.shape[0] != res_rgs.shape[1]:
+        raise ValueError(f"Esperada matriz quadrada para residual_rgs; recebido {res_rgs.shape}.")
+
+    max_err_rj = float(np.max(np.abs(res_rj)))
+    max_err_rgs = float(np.max(np.abs(res_rgs)))
+
+    rj_tex = _fmt_sci(max_err_rj, err_sig_digits)
+    rgs_tex = _fmt_sci(max_err_rgs, err_sig_digits)
+
+    table_tex = (
+        "\\begin{array}{llr}\n"
+        "\\hline\n"
+        "\\text{Matriz} & \\text{Identidade verificada} & \\max_{i,j} |r_{ij}| \\\\\n"
+        "\\hline\n"
+        f"\\mathbf{{R}}_J & \\mathbf{{D}}\\mathbf{{R}}_J + (\\mathbf{{L}} + \\mathbf{{U}}) = \\mathbf{{0}} & {rj_tex} \\\\\n"
+        f"\\mathbf{{R}}_{{\\mathrm{{GS}}}} & (\\mathbf{{D}} + \\mathbf{{L}})\\mathbf{{R}}_{{\\mathrm{{GS}}}} + \\mathbf{{U}} = \\mathbf{{0}} & {rgs_tex} \\\\\n"
+        "\\hline\n"
+        "\\end{array}"
+    )
+
+    full_tex = (
+        "$$\n"
+        "\\begin{array}{c}\n"
+        "\\text{Verificação numérica da construção das matrizes de iteração} \\\\[1.0em]\n"
+        f"{table_tex}\n"
+        "\\end{array}\n"
+        "$$"
+    )
+
+    display(Latex(full_tex))
+
+    if caption:
+        cap_tex = _normalize_caption_math(caption)
+        display(Math(r"\scriptstyle " + cap_tex))

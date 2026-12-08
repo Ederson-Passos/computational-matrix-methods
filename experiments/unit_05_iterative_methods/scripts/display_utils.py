@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+import re
 import numpy as np
-from IPython.display import Latex, display
+from IPython.display import Latex, Math, display
 
 
 def _format_number(val: float, decimals: int) -> str:
@@ -28,12 +29,68 @@ def _array_to_bmatrix(arr: np.ndarray, decimals: int) -> str:
         rows_tex.append(" & ".join(formatted_entries))
 
     body = " \\\\\n".join(rows_tex)
-    # Utiliza array dentro de colchetes para garantir alinhamento à direita (r)
     return (
         f"\\left[\\begin{{array}}{{{col_spec}}}\n"
         f"{body}\n"
         f"\\end{{array}}\\right]"
     )
+
+
+def _normalize_caption_math(caption: str) -> str:
+    """
+    Garante que comandos matemáticos como \\mathbf{...} não fiquem dentro de
+    \\text{...} e converte trechos entre $...$ para expressão matemática limpa.
+    """
+    def _split_text_math(match: re.Match) -> str:
+        inner = match.group(1)
+        tokens = re.split(r"(\\mathbf\{[^{}]*\})", inner)
+        rebuilt: list[str] = []
+        for tok in tokens:
+            if not tok:
+                continue
+            if tok.startswith(r"\mathbf{"):
+                rebuilt.append(tok)
+            else:
+                rebuilt.append(f"\\text{{{tok}}}")
+        return "\\,".join(rebuilt)
+
+    cleaned = re.sub(
+        r"\\text\{([^{}]*\\mathbf\{[^{}]*\}[^{}]*)\}",
+        _split_text_math,
+        caption,
+    )
+
+    if "$" in cleaned:
+        parts = re.split(r"\$(.+?)\$", cleaned.strip())
+        chunks: list[str] = []
+        for idx, part in enumerate(parts):
+            if not part:
+                continue
+            if idx % 2 == 0:
+                chunks.append(f"\\text{{{part.replace('--', '–')}}}")
+            else:
+                chunks.append(part.strip())
+        return "\\,".join(chunks)
+
+    return cleaned.replace("--", "–")
+
+
+def display_matrix(
+    M: np.ndarray,
+    *,
+    symbol: str = r"\mathbf{R}_J",
+    decimals: int = 6,
+    caption: str | None = None,
+) -> None:
+    """
+    Exibe uma matriz M em LaTeX com estética minimalista para Jupyter Notebooks.
+    """
+    M_tex = _array_to_bmatrix(M, decimals)
+    equation_block = f"$$\n{symbol} = {M_tex}\n$$"
+
+    display(Latex(equation_block))
+    if caption:
+        display(Math(r"\scriptstyle " + _normalize_caption_math(caption)))
 
 
 def display_linear_system(
@@ -46,23 +103,7 @@ def display_linear_system(
     caption: str | None = None,
 ) -> None:
     """
-    Exibe a matriz A e o vetor b lado a lado em LaTeX com estética minimalista
-    para Jupyter Notebooks (padrão editorial científico / Edward Tufte).
-
-    Parâmetros
-    ----------
-    A : np.ndarray
-        Matriz de coeficientes (n x m).
-    b : np.ndarray
-        Vetor do lado direito (n,) ou (n x 1).
-    decimals : int, opcional
-        Número de casas decimais exibidas (padrão: 2).
-    matrix_symbol : str, opcional
-        Símbolo LaTeX da matriz (padrão: r'\\mathbf{A}').
-    vector_symbol : str, opcional
-        Símbolo LaTeX do vetor (padrão: r'\\mathbf{b}').
-    caption : str | None, opcional
-        Legenda editorial discreta exibida abaixo da expressão.
+    Exibe a matriz A e o vetor b lado a lado em LaTeX com estética minimalista.
     """
     A_tex = _array_to_bmatrix(A, decimals)
     b_tex = _array_to_bmatrix(b, decimals)
@@ -75,12 +116,6 @@ def display_linear_system(
         f"$$"
     )
 
+    display(Latex(equation_block))
     if caption:
-        html_caption = (
-            f"<div style='text-align: center; font-family: \"Times New Roman\", Georgia, serif; "
-            f"font-size: 0.92em; color: #333333; margin-top: -0.6em; margin-bottom: 1.2em;'>"
-            f"{caption}</div>"
-        )
-        display(Latex(equation_block + "\n" + html_caption))
-    else:
-        display(Latex(equation_block))
+        display(Math(r"\scriptstyle " + _normalize_caption_math(caption)))
