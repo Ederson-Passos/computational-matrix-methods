@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+import re
 import numpy as np
-from IPython.display import Latex, display
+from IPython.display import Latex, Math, display
 
 
 def _fmt_fixed(val: float, decimals: int) -> str:
@@ -32,6 +33,42 @@ def _column_vector_tex(vec: np.ndarray, decimals: int) -> str:
     )
 
 
+def _normalize_caption_math(caption: str) -> str:
+    """
+    Garante que comandos matemáticos como \\mathbf{...} não fiquem dentro de
+    \\text{...} e converte trechos entre $...$ para expressão matemática limpa.
+    """
+    # Se o utilizador passar \\text{... \\mathbf{...} ...}, fecha e reabre o \\text
+    def _split_text_math(match: re.Match) -> str:
+        inner = match.group(1)
+        tokens = re.split(r"(\\mathbf\{[^{}]*\})", inner)
+        rebuilt: list[str] = []
+        for tok in tokens:
+            if not tok:
+                continue
+            if tok.startswith(r"\mathbf{"):
+                rebuilt.append(tok)
+            else:
+                rebuilt.append(f"\\text{{{tok}}}")
+        return "\\,".join(rebuilt)
+
+    cleaned = re.sub(r"\\text\{([^{}]*\\mathbf\{[^{}]*\}[^{}]*)\}", _split_text_math, caption)
+
+    if "$" in cleaned:
+        parts = re.split(r"\$(.+?)\$", cleaned.strip())
+        chunks: list[str] = []
+        for idx, part in enumerate(parts):
+            if not part:
+                continue
+            if idx % 2 == 0:
+                chunks.append(f"\\text{{{part.replace('--', '–')}}}")
+            else:
+                chunks.append(part.strip())
+        return "\\,".join(chunks)
+
+    return cleaned.replace("--", "–")
+
+
 def display_iterative_summary(
     x: np.ndarray,
     history: list,
@@ -46,11 +83,7 @@ def display_iterative_summary(
     caption: str | None = None,
 ) -> None:
     """
-    Exibe de forma minimalista em LaTeX o resumo da execução de um método iterativo:
-    - Critério de parada (indicador booleano de satisfação do critério)
-    - Número de iterações executadas
-    - Erro da última iteração (em notação científica)
-    - Vetor solução aproximada com espaçamento vertical definido após a tabela
+    Exibe de forma minimalista em LaTeX o resumo da execução de um método iterativo.
     """
     x_arr = np.asarray(x, dtype=np.float64).ravel()
     num_iters = len(history)
@@ -77,19 +110,18 @@ def display_iterative_summary(
         "\\end{array}"
     )
 
-    caption_row = ""
-    if caption:
-        caption_row = f" \\\\[1.4em]\n\\text{{{caption}}}"
-
     full_tex = (
         "$$\n"
         "\\begin{array}{c}\n"
         f"\\text{{Resumo da execução — {method_label}}} \\\\[1.0em]\n"
         f"{table_tex} \\\\[{table_vector_gap}]\n"
-        f"{solution_symbol}_{{\\mathrm{{{method_label}}}}} \\approx {x_tex}"
-        f"{caption_row}\n"
+        f"{solution_symbol}_{{\\mathrm{{{method_label}}}}} \\approx {x_tex}\n"
         "\\end{array}\n"
         "$$"
     )
 
     display(Latex(full_tex))
+
+    if caption:
+        cap_tex = _normalize_caption_math(caption)
+        display(Math(r"\scriptstyle " + cap_tex))
