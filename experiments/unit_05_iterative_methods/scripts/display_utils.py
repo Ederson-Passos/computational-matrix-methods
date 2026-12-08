@@ -5,11 +5,21 @@ import numpy as np
 from IPython.display import Latex, Math, display
 
 
-def _format_number(val: float, decimals: int) -> str:
-    """Formata um escalar em ponto flutuante evitando zero negativo (-0.0)."""
-    if abs(val) < 10 ** (-decimals - 2):
-        val = 0.0
-    return f"{val:.{decimals}f}"
+def _format_number(val: complex | float, decimals: int) -> str:
+    """Formata um escalar real ou complexo evitando -0.0 e ruído imaginário residual."""
+    cval = complex(val)
+    tol = 10 ** (-decimals - 2)
+
+    re = 0.0 if abs(cval.real) < tol else cval.real
+    im = 0.0 if abs(cval.imag) < tol else cval.imag
+
+    re_str = f"{re:.{decimals}f}"
+    if im == 0.0:
+        return re_str
+
+    sign = "+" if im >= 0.0 else "-"
+    im_str = f"{abs(im):.{decimals}f}"
+    return f"{re_str} {sign} {im_str}i"
 
 
 def _array_to_bmatrix(arr: np.ndarray, decimals: int) -> str:
