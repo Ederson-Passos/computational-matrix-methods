@@ -1,0 +1,56 @@
+\section{Subespaços de Krylov}
+
+\subsection{Definição e construção}
+
+Seja $A\in\R^{n\times n}$ e seja $\mathbf{v}\in\R^n$ um vetor não nulo. O subespaço de Krylov de ordem $m$ associado a $A$ e $\mathbf{v}$ é
+\begin{equation}
+    \Krylov_m(A,\mathbf{v})
+    =\spanop\{\mathbf{v},A\mathbf{v},A^2\mathbf{v},\ldots,A^{m-1}\mathbf{v}\}.
+    \label{eq:krylov}
+\end{equation}
+Sua dimensão é, no máximo, $m$. Para o sistema $A\mathbf{x}=\mathbf{b}$, uma escolha natural para o vetor gerador é o resíduo inicial
+\begin{equation}
+    \mathbf{r}_0=\mathbf{b}-A\mathbf{x}_0,
+\end{equation}
+resultando em
+\begin{equation}
+    \Krylov_m(A,\mathbf{r}_0)
+    =\spanop\{\mathbf{r}_0,A\mathbf{r}_0,\ldots,A^{m-1}\mathbf{r}_0\}.
+\end{equation}
+A construção do espaço utiliza, portanto, aplicações sucessivas da matriz $A$ ao resíduo. Essa observação é importante em problemas esparsos, pois a informação necessária pode ser obtida por produtos matriz--vetor \citep{LadeiaKrylov,Saad2003,GolubVanLoan,Demmel1997}.
+
+Os métodos de Krylov procuram a solução aproximada em um espaço afim da forma
+\begin{equation}
+    \mathbf{x}_m\in\mathbf{x}_0+\Krylov_m(A,\mathbf{r}_0).
+    \label{eq:aprox_krylov}
+\end{equation}
+Isso significa que $\mathbf{x}_m=\mathbf{x}_0+\mathbf{z}_m$, com $\mathbf{z}_m$ sendo uma combinação linear dos vetores que geram o subespaço. A cada nova aplicação de $A$, uma direção adicional pode ser incorporada ao espaço de busca, até que surjam dependências lineares ou que a dimensão disponível seja alcançada.
+
+\subsection{Exemplo bidimensional}
+
+Considere
+\begin{equation}
+    A=\begin{bmatrix}2&0\\0&1\end{bmatrix},\qquad
+    \mathbf{b}=\begin{bmatrix}2\\1\end{bmatrix},\qquad
+    \mathbf{x}_0=\begin{bmatrix}0\\0\end{bmatrix}.
+\end{equation}
+O resíduo inicial é $\mathbf{r}_0=\mathbf{b}-A\mathbf{x}_0=(2,1)^T$. Aplicando $A$,
+\begin{equation}
+    A\mathbf{r}_0=\begin{bmatrix}4\\1\end{bmatrix}.
+\end{equation}
+Como $\mathbf{r}_0$ e $A\mathbf{r}_0$ são linearmente independentes,
+\begin{equation}
+    \Krylov_2(A,\mathbf{r}_0)
+    =\spanop\left\{\begin{bmatrix}2\\1\end{bmatrix},
+    \begin{bmatrix}4\\1\end{bmatrix}\right\}=\R^2.
+\end{equation}
+A solução pode ser escrita como combinação linear desses vetores. De fato,
+\begin{equation}
+    \mathbf{x}_2=\frac{3}{2}\mathbf{r}_0-\frac{1}{2}A\mathbf{r}_0
+    =\begin{bmatrix}1\\1\end{bmatrix},
+\end{equation}
+que satisfaz $A\mathbf{x}_2=\mathbf{b}$. Neste exemplo, o espaço de Krylov de ordem dois já coincide com todo o espaço de incógnitas \citep{LadeiaKrylov,Saad2003}.
+
+\subsection{Bases ortonormais: Arnoldi e Lanczos}
+
+A sequência $\mathbf{v},A\mathbf{v},A^2\mathbf{v},\ldots$ pode produzir vetores quase linearmente dependentes. Em aritmética finita, trabalhar diretamente com esses vetores pode comprometer a estabilidade da representação do subespaço. Por isso, frequentemente se constrói uma base ortonormal. O processo de Arnoldi é empregado para matrizes gerais, enquanto o processo de Lanczos explora a estrutura de matrizes simétricas. Ambos são procedimentos fundamentais na implementação de métodos de Krylov \citep{Saad2003,GolubVanLoan,Demmel1997}.

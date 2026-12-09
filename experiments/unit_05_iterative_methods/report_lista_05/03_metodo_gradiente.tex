@@ -1,0 +1,63 @@
+\section{Método do gradiente}
+
+\subsection{Formulação como minimização quadrática}
+
+Suponha que $A$ seja simétrica definida positiva (SDP). Nesse caso, resolver $A\mathbf{x}=\mathbf{b}$ equivale a minimizar a função quadrática
+\begin{equation}
+    \phi(\mathbf{x})=\frac{1}{2}\mathbf{x}^{T}A\mathbf{x}-\mathbf{b}^{T}\mathbf{x}.
+    \label{eq:quadratica}
+\end{equation}
+A simetria de $A$ fornece
+\begin{equation}
+    \nabla\phi(\mathbf{x})=A\mathbf{x}-\mathbf{b}.
+\end{equation}
+Usando o resíduo $\mathbf{r}=\mathbf{b}-A\mathbf{x}$, obtém-se
+\begin{equation}
+    \nabla\phi(\mathbf{x})=-\mathbf{r}.
+\end{equation}
+Portanto, o resíduo aponta na direção de descida mais íngreme da função quadrática. A condição de definição positiva garante que $\phi$ seja estritamente convexa e tenha um único minimizador, que coincide com a solução do sistema \citep{LadeiaKrylov,Hager1988,Datta1995,Ortega1990,Meyer2000}.
+
+\subsection{Atualização e escolha do passo}
+
+O método do gradiente utiliza a direção $\mathbf{r}_k$ e atualiza a aproximação por
+\begin{equation}
+    \mathbf{x}_{k+1}=\mathbf{x}_k+\alpha_k\mathbf{r}_k.
+    \label{eq:grad_update}
+\end{equation}
+O escalar $\alpha_k$ determina o comprimento do passo. Escolhendo o minimizador de $\phi$ ao longo da reta na direção $\mathbf{r}_k$, obtém-se
+\begin{equation}
+    \boxed{\alpha_k=\frac{\mathbf{r}_k^T\mathbf{r}_k}
+    {\mathbf{r}_k^TA\mathbf{r}_k}.}
+    \label{eq:alpha_gradient}
+\end{equation}
+Essa expressão pressupõe que $A$ seja SDP e que $\mathbf{r}_k\ne\mathbf{0}$. O novo resíduo é calculado por
+\begin{equation}
+    \mathbf{r}_{k+1}=\mathbf{b}-A\mathbf{x}_{k+1}
+    =\mathbf{r}_k-\alpha_kA\mathbf{r}_k.
+\end{equation}
+Com a escolha exata do passo, resíduos consecutivos são ortogonais em aritmética exata, isto é, $\mathbf{r}_k^T\mathbf{r}_{k+1}=0$.
+
+\subsection{Exemplo de uma iteração}
+
+Para a matriz e o vetor do exemplo anterior, com $\mathbf{x}_0=\mathbf{0}$ e $\mathbf{r}_0=(2,1)^T$, temos
+\begin{equation}
+    \alpha_0=\frac{\mathbf{r}_0^T\mathbf{r}_0}
+    {\mathbf{r}_0^TA\mathbf{r}_0}
+    =\frac{2^2+1^2}{(2,1)(4,1)^T}=\frac{5}{9}.
+\end{equation}
+Logo,
+\begin{equation}
+    \mathbf{x}_1=\mathbf{x}_0+\alpha_0\mathbf{r}_0
+    =\begin{bmatrix}10/9\\5/9\end{bmatrix},\qquad
+    \mathbf{r}_1=\begin{bmatrix}-2/9\\4/9\end{bmatrix}.
+\end{equation}
+Verifica-se que $\mathbf{r}_0^T\mathbf{r}_1=0$. A solução exata do exemplo é $(1,1)^T$, portanto a primeira aproximação ainda não a alcança. O método do gradiente pode apresentar uma trajetória em ziguezague, sobretudo quando as curvas de nível da função quadrática são muito alongadas \citep{LadeiaKrylov,Datta1995,Ortega1990}.
+
+\subsection{Condicionamento e velocidade de convergência}
+
+Para uma matriz SDP, o número de condição espectral é
+\begin{equation}
+    \kappa_2(A)=\frac{\lambda_{\max}(A)}{\lambda_{\min}(A)}.
+    \label{eq:cond_spd}
+\end{equation}
+O condicionamento influencia o comportamento do método: quando $\kappa_2(A)$ é elevado, a convergência pode ser lenta, a trajetória pode apresentar ziguezagues mais pronunciados e podem ser necessárias muitas iterações. No exemplo $A=\operatorname{diag}(2,1)$, tem-se $\kappa_2(A)=2$ \citep{LadeiaKrylov,Hager1988,Demmel1997}.

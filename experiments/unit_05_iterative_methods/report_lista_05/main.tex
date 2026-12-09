@@ -1,0 +1,69 @@
+% Lista 5 - Resumo: Subespaços de Krylov, Gradiente e Gradiente Conjugado
+% MAP0201 - Métodos Matriciais Computacionais - UFRGS / PPGMAP
+
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{mathptmx}
+\usepackage{geometry}
+\geometry{
+  a4paper,
+  left=2cm,
+  right=2cm,
+  top=2cm,
+  bottom=1.5cm
+}
+
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,parsep=0pt}
+
+\DeclareMathOperator{\spanop}{span}
+\DeclareMathOperator{\cond}{cond}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Krylov}{\mathcal{K}}
+\newcommand{\studentname}{Éderson Passos Silva}
+\newcommand{\matricula}{00318375}
+
+\title{\textbf{Subespaços de Krylov, Método do Gradiente e Gradiente Conjugado}}
+\author{\studentname\\Matrícula: \matricula}
+\date{PPGMAP -- UFRGS\\[0.25em]
+MAP0201 -- Métodos Matriciais Computacionais\\[0.25em]
+Prof.\textsuperscript{a} Dr.\textsuperscript{a} Cibele Aparecida Ladeia}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\input{00_resumo}
+\setcounter{page}{1}
+
+\input{01_introducao}
+\input{02_subespacos_krylov}
+\input{03_metodo_gradiente}
+\input{04_gradiente_conjugado}
+\input{05_precondicionamento}
+\input{06_sintese_conclusao}
+
+\begingroup
+\small
+\setlength{\bibsep}{2pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+
+\end{document}

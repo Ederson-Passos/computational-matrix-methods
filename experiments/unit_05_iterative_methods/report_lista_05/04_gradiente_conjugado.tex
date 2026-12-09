@@ -1,0 +1,62 @@
+\section{Método do gradiente conjugado}
+
+\subsection{Direções conjugadas}
+
+O método do gradiente utiliza o resíduo como direção de busca em cada iteração. O gradiente conjugado (CG, do inglês *conjugate gradient*) modifica essa estratégia construindo direções conjugadas em relação à matriz $A$. Dois vetores $\mathbf{p}_i$ e $\mathbf{p}_j$ são $A$-ortogonais, ou conjugados, quando
+\begin{equation}
+    \mathbf{p}_i^TA\mathbf{p}_j=0,\qquad i\ne j.
+    \label{eq:Aconjugate}
+\end{equation}
+Se $A$ é SDP, essa relação define a ortogonalidade associada ao produto interno $\langle\mathbf{u},\mathbf{v}\rangle_A=\mathbf{u}^TA\mathbf{v}$. A conjugação procura evitar que uma minimização em uma nova direção desfaça o progresso obtido nas direções anteriores \citep{LadeiaKrylov,Saad2003,GolubVanLoan,Demmel1997}.
+
+\subsection{Recorrências do algoritmo}
+
+O método começa com o resíduo $\mathbf{r}_0=\mathbf{b}-A\mathbf{x}_0$ e a direção inicial
+\begin{equation}
+    \mathbf{p}_0=\mathbf{r}_0.
+\end{equation}
+Em cada iteração, calcula-se o comprimento do passo
+\begin{equation}
+    \alpha_k=\frac{\mathbf{r}_k^T\mathbf{r}_k}
+    {\mathbf{p}_k^TA\mathbf{p}_k},
+    \label{eq:cg_alpha}
+\end{equation}
+seguido da atualização da solução e do resíduo:
+\begin{align}
+    \mathbf{x}_{k+1}&=\mathbf{x}_k+\alpha_k\mathbf{p}_k,\label{eq:cg_x}\\
+    \mathbf{r}_{k+1}&=\mathbf{r}_k-\alpha_kA\mathbf{p}_k.\label{eq:cg_r}
+\end{align}
+A nova direção é construída por
+\begin{equation}
+    \mathbf{p}_{k+1}=\mathbf{r}_{k+1}+\beta_k\mathbf{p}_k,
+    \qquad
+    \beta_k=\frac{\mathbf{r}_{k+1}^T\mathbf{r}_{k+1}}
+    {\mathbf{r}_k^T\mathbf{r}_k}.
+    \label{eq:cg_p}
+\end{equation}
+As recorrências reutilizam o resíduo e a direção da iteração anterior, sem precisar armazenar explicitamente todas as direções anteriores. O CG é, assim, um método de Krylov: suas aproximações pertencem a espaços afins construídos a partir de $A$ e do resíduo inicial \citep{Saad2003,Demmel1997,GolubVanLoan}.
+
+\subsection{Exemplo: segunda iteração}
+
+No exemplo bidimensional, já se obteve $\mathbf{r}_1=(-2/9,4/9)^T$. Assim,
+\begin{equation}
+    \beta_0=\frac{\mathbf{r}_1^T\mathbf{r}_1}
+    {\mathbf{r}_0^T\mathbf{r}_0}=\frac{4}{81},
+\end{equation}
+e
+\begin{equation}
+    \mathbf{p}_1=\mathbf{r}_1+\beta_0\mathbf{p}_0
+    =\begin{bmatrix}-10/81\\40/81\end{bmatrix}.
+\end{equation}
+O segundo comprimento de passo é $\alpha_1=9/10$. Portanto,
+\begin{equation}
+    \mathbf{x}_2=\mathbf{x}_1+\alpha_1\mathbf{p}_1
+    =\begin{bmatrix}1\\1\end{bmatrix},
+\end{equation}
+e o sistema é resolvido em duas iterações.
+
+\subsection{Convergência e limitações em precisão finita}
+
+Se $A\in\R^{n\times n}$ é SDP, o método do gradiente conjugado converge em, no máximo, $n$ iterações em aritmética exata. Essa propriedade decorre da construção de direções conjugadas e da dimensão finita do espaço. Em aritmética de ponto flutuante, erros de arredondamento podem degradar a ortogonalidade e a conjugação; além disso, o número prático de iterações depende do problema e do condicionamento de $A$ \citep{LadeiaKrylov,Saad2003,Demmel1997,Datta1995}.
+
+O CG é particularmente importante para sistemas de grande dimensão cuja matriz é esparsa, simétrica e definida positiva. Nessa situação, cada iteração pode ser organizada principalmente em torno de produtos matriz--vetor e operações vetoriais, evitando a fatoração direta da matriz \citep{Saad2003,GolubVanLoan}.

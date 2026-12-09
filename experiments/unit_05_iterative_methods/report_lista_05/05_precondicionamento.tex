@@ -1,0 +1,23 @@
+\section{Pré-condicionamento}
+
+A velocidade do gradiente conjugado depende do condicionamento da matriz. Quando o número de condição é elevado, pode ser necessário um número grande de iterações. O pré-condicionamento procura melhorar esse comportamento por meio de um sistema equivalente que tenha propriedades espectrais mais favoráveis.
+
+Uma forma de apresentar a ideia é transformar
+\begin{equation}
+    A\mathbf{x}=\mathbf{b}
+\end{equation}
+no sistema pré-condicionado à esquerda
+\begin{equation}
+    M^{-1}A\mathbf{x}=M^{-1}\mathbf{b},
+    \label{eq:precond}
+\end{equation}
+em que $M$ é uma matriz invertível escolhida para aproximar $A$, mas que seja mais simples de aplicar computacionalmente. O objetivo é reduzir as dificuldades associadas ao sistema original sem introduzir um custo computacional excessivo \citep{LadeiaKrylov,Saad2003,Demmel1997}.
+
+Entre os exemplos usuais estão:
+\begin{itemize}
+    \item \textbf{Pré-condicionador de Jacobi:} $M=\operatorname{diag}(A)$, que utiliza apenas a diagonal da matriz;
+    \item \textbf{Cholesky incompleta:} aproxima uma fatoração de Cholesky sem realizar todo o preenchimento da fatoração completa;
+    \item \textbf{Métodos por subdomínios:} exploram decomposições do domínio ou da estrutura do problema para construir correções locais.
+\end{itemize}
+
+No contexto do gradiente conjugado, a escolha do pré-condicionador deve preservar as hipóteses de simetria e definição positiva exigidas pelo método. Assim, o pré-condicionamento não é apenas uma transformação algébrica: sua estrutura precisa ser compatível com o algoritmo empregado. Em problemas grandes e esparsos, um pré-condicionador eficiente pode reduzir substancialmente o esforço iterativo, desde que o custo de sua aplicação seja controlado \citep{Saad2003,Demmel1997}.

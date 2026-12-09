@@ -1,0 +1,24 @@
+\section{Síntese comparativa e conclusão}
+
+Os métodos discutidos constroem aproximações para sistemas lineares por estratégias distintas. Os subespaços de Krylov definem famílias de espaços de busca; o gradiente minimiza uma função quadrática seguindo a direção do resíduo; e o gradiente conjugado utiliza direções conjugadas em relação à matriz para obter uma minimização mais eficiente. A Tabela~\ref{tab:comparacao} sintetiza essas diferenças.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Síntese das estratégias de aproximação.}
+\label{tab:comparacao}
+\begin{tabular}{p{0.22\textwidth}p{0.68\textwidth}}
+\toprule
+\textbf{Estratégia} & \textbf{Ideia principal} \\
+\midrule
+Subespaços de Krylov & Constroem espaços de busca a partir de $\mathbf{r}_0,A\mathbf{r}_0,A^2\mathbf{r}_0,\ldots$; as aproximações pertencem a $\mathbf{x}_0+\Krylov_m(A,\mathbf{r}_0)$. \\
+Método do gradiente & Minimiza uma função quadrática na direção do resíduo, com escolha ótima do passo ao longo dessa direção. \\
+Gradiente conjugado & Constrói direções $A$-ortogonais, evitando desfazer o progresso de minimizações anteriores. \\
+Pré-condicionamento & Transforma o sistema em outro equivalente, procurando melhorar o condicionamento e reduzir o esforço iterativo. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A hipótese de que $A$ seja simétrica definida positiva é central para a interpretação do sistema como minimização de uma função quadrática estritamente convexa e para as propriedades clássicas do gradiente conjugado. O condicionamento da matriz influencia a velocidade de convergência, enquanto o pré-condicionamento procura tornar o problema mais favorável sem perder a estrutura necessária ao método.
+
+Em síntese, o resíduo conecta o sistema linear à construção dos espaços de Krylov e à direção de descida da função quadrática. O gradiente conjugado combina essas ideias: trabalha em espaços de Krylov e escolhe direções conjugadas em relação a $A$. Essa combinação explica sua importância na resolução de sistemas grandes, esparsos e simétricos definidos positivos, especialmente quando acompanhada de um pré-condicionador adequado \citep{LadeiaKrylov,Saad2003,Demmel1997,GolubVanLoan}.

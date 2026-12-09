@@ -1,0 +1,17 @@
+\section{Introdução}
+
+Considere o sistema linear
+\begin{equation}
+    A\mathbf{x}=\mathbf{b},
+    \label{eq:sistema}
+\end{equation}
+em que $A\in\R^{n\times n}$, $\mathbf{x},\mathbf{b}\in\R^n$. Em um método iterativo, parte-se de uma aproximação inicial $\mathbf{x}_0$ e constrói-se uma sequência $\mathbf{x}_0,\mathbf{x}_1,\ldots$ que se espera aproximar da solução. Em cada etapa, uma medida fundamental é o resíduo
+\begin{equation}
+    \mathbf{r}_k=\mathbf{b}-A\mathbf{x}_k.
+    \label{eq:residuo}
+\end{equation}
+O resíduo indica o defeito da aproximação em relação ao sistema original: se $\mathbf{r}_k=\mathbf{0}$, então $\mathbf{x}_k$ satisfaz o sistema exatamente. Em geral, procura-se reduzir uma norma do resíduo ao longo das iterações \citep{LadeiaKrylov,Saad2003,Demmel1997}.
+
+Métodos iterativos são especialmente relevantes em aplicações científicas nas quais a matriz é grande e esparsa. Nesses casos, armazenar e fatorar uma matriz inteira pode ser oneroso. Vários métodos modernos necessitam principalmente de produtos matriz--vetor, $A\mathbf{v}$, que podem explorar a estrutura esparsa sem formar objetos densos. Essa característica motiva os métodos baseados em subespaços de Krylov e, em particular, o gradiente conjugado \citep{Saad2003,Demmel1997}.
+
+O objetivo deste resumo é apresentar a relação entre o resíduo, os espaços de busca de Krylov e a minimização de uma função quadrática. Em seguida, compara-se o método do gradiente com o gradiente conjugado, destacando as hipóteses matemáticas que sustentam suas propriedades e o papel do pré-condicionamento. A exposição segue o material de aula da disciplina e é complementada pelas referências bibliográficas indicadas na ementa \citep{LadeiaKrylov,Datta1995,Hager1988,Meyer2000}.
