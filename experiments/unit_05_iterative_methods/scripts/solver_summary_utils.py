@@ -4,7 +4,7 @@ import re
 import numpy as np
 from IPython.display import Latex, Math, display
 from dataclasses import dataclass
-
+import matplotlib.pyplot as plt
 
 def _fmt_fixed(val: float, decimals: int) -> str:
     """Formata um número em notação decimal fixa evitando -0.0."""
@@ -891,3 +891,268 @@ def display_reference_comparison(
         display(Math(r"\scriptstyle " + cap_tex))
 
     return metrics
+
+@dataclass(frozen=True)
+class DivergenceTrajectory:
+    """Representação imutável de uma trajetória divergente em escala log10."""
+
+    omega: float
+    iterations: np.ndarray
+    log10_errors: np.ndarray
+    last_finite_iter: int
+    failure_attempt: int
+    asymptotic_slope: float
+    empirical_rho: float
+
+
+def extract_divergence_trajectory(
+    omega: float,
+    result_entry: dict,
+    *,
+    asymptotic_fraction: float = 0.5,
+) -> DivergenceTrajectory:
+    """
+    Extrai (k, log10(E_k)) do histórico de uma execução SOR divergente e estima
+    o coeficiente angular assintótico s_omega = d(log10 E_k)/dk por mínimos
+    quadrados sobre a fração final da trajetória.
+    """
+    history = result_entry.get("history", [])
+    if not history:
+        raise ValueError(f"O histórico para omega = {omega:.1f} está vazio.")
+
+    raw_k = np.array([int(item[0]) for item in history], dtype=np.int64)
+    raw_e = np.array([float(item[2]) for item in history], dtype=np.float64)
+
+    valid_mask = np.isfinite(raw_e) & (raw_e > 0.0)
+    if not np.any(valid_mask):
+        raise ValueError(
+            f"Nenhuma atualização finita e positiva disponível para omega = {omega:.1f}."
+        )
+
+    k_valid = raw_k[valid_mask]
+    log10_e = np.log10(raw_e[valid_mask])
+
+    last_finite = int(result_entry.get("iterations", k_valid[-1]))
+    failure_attempt = last_finite + 1
+
+    # Ajuste linear no regime assintótico (porção final da trajetória)
+    start_idx = max(0, int((1.0 - asymptotic_fraction) * len(k_valid)))
+    if len(k_valid) - start_idx >= 2:
+        slope, _ = np.polyfit(k_valid[start_idx:].astype(np.float64), log10_e[start_idx:], deg=1)
+        empirical_rho = float(10.0 ** slope)
+    else:
+        slope = float("nan")
+        empirical_rho = float("nan")
+
+    return DivergenceTrajectory(
+        omega=float(omega),
+        iterations=k_valid,
+        log10_errors=log10_e,
+        last_finite_iter=last_finite,
+        failure_attempt=failure_attempt,
+        asymptotic_slope=float(slope),
+        empirical_rho=empirical_rho,
+    )
+
+
+def plot_sor_divergence_trajectory(
+    trajectory: DivergenceTrajectory,
+    *,
+    epsilon: float | None = None,
+    figsize: tuple[float, float] = (8.5, 4.6),
+    save_path: str | None = None,
+) -> None:
+    """
+    Gera um gráfico individual minimalista da divergência de uma execução SOR,
+    exibindo log10(||x^(k+1) - x^(k)||_inf) em função de k até o teto float64.
+    """
+    plt.rcParams.update({
+        "font.family": "serif",
+        "mathtext.fontset": "cm",
+        "axes.edgecolor": "#333333",
+        "axes.linewidth": 0.7,
+    })
+
+    float64_log10_max = float(np.log10(np.finfo(np.float64).max))
+
+    fig, ax = plt.subplots(figsize=figsize, facecolor="white")
+    ax.set_facecolor("white")
+
+    # Curva contínua (sem marcadores densos, que saturariam milhares de pontos)
+    ax.plot(
+        trajectory.iterations,
+        trajectory.log10_errors,
+        color="#111111",
+        linestyle="-",
+        linewidth=1.15,
+        label=rf"SOR ($\omega = {trajectory.omega:.1f}$)",
+    )
+
+    # Destaque exclusivo na última atualização finita antes do overflow
+    last_k = int(trajectory.iterations[-1])
+    last_log_e = float(trajectory.log10_errors[-1])
+    ax.plot(
+        [last_k],
+        [last_log_e],
+        color="#111111",
+        marker="o",
+        markersize=5.0,
+        markerfacecolor="white",
+        markeredgewidth=1.1,
+        linestyle="None",
+        zorder=4,
+    )
+
+    # Teto de representação IEEE 754 float64
+    ax.axhline(
+        float64_log10_max,
+        color="#666666",
+        linestyle="--",
+        linewidth=0.95,
+        label=rf"Limite IEEE 754 float64 ($\log_{{10}} M_{{\max}} \approx {float64_log10_max:.2f}$)",
+    )
+
+    # Referência opcional da tolerância epsilon
+    if epsilon is not None and epsilon > 0.0:
+        log_eps = float(np.log10(epsilon))
+        ax.axhline(
+            log_eps,
+            color="#888888",
+            linestyle=":",
+            linewidth=0.95,
+            label=rf"Tolerância ($\log_{{10}} \epsilon = {log_eps:.0f}$)",
+        )
+
+    # Anotação discreta do ponto de falha
+    x_offset = -0.26 * last_k
+    y_offset = -42.0
+    ax.annotate(
+        rf"Última finita: $k = {trajectory.last_finite_iter}$"
+        "\n"
+        rf"Falha na tentativa ${trajectory.failure_attempt}$",
+        xy=(last_k, last_log_e),
+        xytext=(last_k + x_offset, last_log_e + y_offset),
+        fontsize=8.2,
+        color="#222222",
+        arrowprops=dict(arrowstyle="->", color="#444444", lw=0.75, shrinkA=2, shrinkB=4),
+    )
+
+    ax.set_xlabel("Iterações ($k$)", fontsize=9.5, color="#111111")
+    ax.set_ylabel(
+        r"$\log_{10}\left(\|\mathbf{x}^{(k+1)} - \mathbf{x}^{(k)}\|_\infty\right)$",
+        fontsize=9.5,
+        color="#111111",
+    )
+    ax.set_title(
+        rf"Crescimento exponencial da diferença entre aproximações consecutivas no SOR — $\omega = {trajectory.omega:.1f}$",
+        fontsize=10.5,
+        color="#000000",
+        pad=12,
+    )
+
+    # Limites com folga editorial segura (sem overflow)
+    y_min = min(float(np.min(trajectory.log10_errors)), float(np.log10(epsilon)) if epsilon else 0.0)
+    ax.set_ylim(y_min - 18.0, float64_log10_max + 24.0)
+    ax.set_xlim(0, last_k * 1.05)
+
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.tick_params(axis="both", which="major", labelsize=8.5, colors="#222222")
+    ax.legend(frameon=False, fontsize=8.3, loc="lower right")
+
+    plt.tight_layout()
+    if save_path:
+        plt.savefig(save_path, bbox_inches="tight")
+    plt.show()
+
+
+def plot_sor_divergent_cases(
+    sor_results: dict,
+    omegas: tuple[float, ...] = (1.6, 1.8),
+    *,
+    epsilon: float | None = None,
+    figsize: tuple[float, float] = (8.5, 4.6),
+    save_prefix: str | None = None,
+) -> dict[float, DivergenceTrajectory]:
+    """
+    Orquestra a extração e plotagem em figuras separadas para cada valor de
+    omega divergente especificado, retornando as trajetórias analisadas.
+    """
+    trajectories: dict[float, DivergenceTrajectory] = {}
+
+    for omega in omegas:
+        key = float(omega)
+        if key not in sor_results:
+            raise KeyError(f"omega = {key:.1f} não encontrado em sor_results.")
+
+        traj = extract_divergence_trajectory(key, sor_results[key])
+        trajectories[key] = traj
+
+        out_path = f"{save_prefix}_omega_{str(key).replace('.', '_')}.svg" if save_prefix else None
+        plot_sor_divergence_trajectory(
+            traj,
+            epsilon=epsilon,
+            figsize=figsize,
+            save_path=out_path,
+        )
+
+    return trajectories
+
+def display_sor_gs_equivalence(
+    A: np.ndarray,
+    D: np.ndarray,
+    L: np.ndarray,
+    U: np.ndarray,
+    R_sor_1: np.ndarray,
+    R_gs: np.ndarray,
+    *,
+    err_sig_digits: int = 5,
+    caption: str | None = None,
+) -> dict[str, float]:
+    """
+    Exibe de forma minimalista em LaTeX a verificação da decomposição
+    A = D + L + U e da equivalência matricial R_SOR(1) = R_GS na norma
+    infinito (máximo erro absoluto das entradas), retornando os escalares.
+    """
+    A_mat = np.asarray(A, dtype=np.float64)
+    D_mat = np.asarray(D, dtype=np.float64)
+    L_mat = np.asarray(L, dtype=np.float64)
+    U_mat = np.asarray(U, dtype=np.float64)
+    r_sor_mat = np.asarray(R_sor_1, dtype=np.float64)
+    r_gs_mat = np.asarray(R_gs, dtype=np.float64)
+
+    dlu_err = float(np.max(np.abs(A_mat - (D_mat + L_mat + U_mat))))
+    eq_err = float(np.max(np.abs(r_sor_mat - r_gs_mat)))
+
+    dlu_tex = _fmt_sci(dlu_err, err_sig_digits)
+    eq_tex = _fmt_sci(eq_err, err_sig_digits)
+
+    table_tex = (
+        "\\begin{array}{llr}\n"
+        "\\hline\n"
+        "\\text{Verificação} & \\text{Relação conferida} & \\max_{i,j} |\\Delta_{ij}| \\\\\n"
+        "\\hline\n"
+        f"\\text{{Decomposição }} \\mathbf{{DLU}} & \\mathbf{{A}}_2 - (\\mathbf{{D}}_2 + \\mathbf{{L}}_2 + \\mathbf{{U}}_2) = \\mathbf{{0}} & {dlu_tex} \\\\\n"
+        f"\\text{{Equivalência }} \\omega = 1 & \\mathbf{{R}}_{{\\mathrm{{SOR}}}}(1) - \\mathbf{{R}}_{{\\mathrm{{GS}},2}} = \\mathbf{{0}} & {eq_tex} \\\\\n"
+        "\\hline\n"
+        "\\end{array}"
+    )
+
+    full_tex = (
+        "$$\n"
+        "\\begin{array}{c}\n"
+        "\\text{Auditoria da decomposição } \\mathbf{DLU} \\text{ e equivalência } \\mathbf{R}_{\\mathrm{SOR}}(1) = \\mathbf{R}_{\\mathrm{GS}} \\\\[1.0em]\n"
+        f"{table_tex}\n"
+        "\\end{array}\n"
+        "$$"
+    )
+
+    display(Latex(full_tex))
+
+    if caption:
+        display(Math(r"\scriptstyle " + _normalize_caption_math(caption)))
+
+    return {
+        "dlu_decomposition_error": dlu_err,
+        "sor_gs_equivalence_error": eq_err,
+    }
