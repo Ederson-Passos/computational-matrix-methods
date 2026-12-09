@@ -1,0 +1,26 @@
+\section{Introdução}
+
+Sistemas lineares
+\[
+A\mathbf{x}=\mathbf{b}
+\]
+estão presentes em grande parte dos problemas de computação científica. Em sistemas de pequena dimensão, métodos diretos fornecem uma solução mediante um número finito de operações; em problemas de grande dimensão ou com estrutura esparsa, métodos iterativos podem ser mais adequados por explorarem operações locais e, em situações apropriadas, reduzirem custo de armazenamento e processamento .
+
+Métodos iterativos lineares podem ser descritos genericamente na forma
+\[
+\mathbf{x}^{(k+1)}=R\mathbf{x}^{(k)}+\mathbf{c},
+\]
+em que $R$ é a matriz de iteração. O erro em relação à solução $\mathbf{x}$ satisfaz
+\[
+\mathbf{e}^{(k+1)}=R\mathbf{e}^{(k)},\qquad
+\mathbf{e}^{(k)}=R^k\mathbf{e}^{(0)}.
+\]
+Consequentemente, a convergência para qualquer aproximação inicial é caracterizada por
+\[
+\rho(R)<1,
+\]
+onde $\rho(R)$ é o raio espectral de $R$ \citep{Ladeia2026Convergencia}.
+
+O objetivo deste trabalho é implementar e analisar, sem recorrer a rotinas prontas para os métodos iterativos, os procedimentos solicitados no Trabalho Computacional 5 da disciplina MAP0201. O Problema 1 envolve os métodos de Jacobi e Gauss--Seidel, a construção de suas matrizes de iteração, a determinação de seus raios espectrais e a comparação com uma solução de referência. O Problema 2 estuda o método SOR para diferentes valores do parâmetro de relaxamento $\omega$, incluindo a análise específica das escolhas $\omega=1{,}6$ e $\omega=1{,}8$ \citep{Ladeia2026TC5}.
+
+A implementação foi realizada em Python, utilizando NumPy para armazenamento e operações elementares sobre vetores e matrizes e Matplotlib para visualização. As rotinas centrais dos métodos iterativos e do cálculo espectral foram construídas diretamente no notebook computacional associado ao trabalho.

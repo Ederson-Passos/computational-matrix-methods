@@ -1,0 +1,11 @@
+\section{Conclusão}
+
+Foram implementados e analisados os métodos de Jacobi, Gauss--Seidel e SOR para os dois sistemas lineares especificados no Trabalho Computacional 5. As implementações centrais foram construídas diretamente, com uso de NumPy apenas para armazenamento e operações elementares sobre vetores e matrizes.
+
+No Problema 1, ambos os métodos iterativos satisfizeram o critério de parada e apresentaram raios espectrais inferiores a 1. Gauss--Seidel foi superior a Jacobi na configuração utilizada: convergiu em 6 iterações contra 10 e apresentou simultaneamente menor raio espectral, menor erro direto em relação à solução de referência e menor resíduo final.
+
+No Problema 2, o parâmetro de relaxamento alterou significativamente o comportamento do SOR. Para os valores testados até $\omega=1.4$, o método convergiu; para $\omega=1.6$ e $\omega=1.8$, ocorreu divergência, confirmada pelos raios espectrais superiores a 1. Entre os oito valores do enunciado, $\omega=1$ apresentou o menor número de iterações e o menor raio espectral.
+
+Os resultados também reforçam a necessidade de distinguir critérios de parada, resíduos e convergência teórica. O primeiro determina quando a execução é encerrada; o segundo mede a violação do sistema linear pela aproximação; e a condição espectral estabelece o comportamento assintótico do método iterativo. A combinação dessas três perspectivas forneceu uma caracterização mais completa dos experimentos realizados.
+
+Por fim, a análise demonstra que a introdução de sobre-relaxação não implica automaticamente melhoria de desempenho. A escolha de $\omega$ deve ser compatível com as propriedades da matriz de iteração, e o raio espectral constitui um instrumento central para interpretar o comportamento observado.

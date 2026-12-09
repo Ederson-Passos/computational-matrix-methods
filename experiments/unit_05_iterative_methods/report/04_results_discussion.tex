@@ -1,0 +1,159 @@
+\section{Resultados e Discussão}
+
+\subsection{Problema 1: Jacobi e Gauss--Seidel}
+
+A execução dos métodos com $\mathbf{x}^{(0)}=\mathbf{0}$ e $\epsilon=2\times10^{-4}$ produziu as aproximações finais apresentadas na Tabela~\ref{tab:metodos1}.
+
+\begin{table}[H]
+\centering
+\caption{Resultados finais dos métodos iterativos no Problema 1.}
+\label{tab:metodos1}
+\begin{tabular}{lrrrrr}
+\toprule
+Método & Iterações & $x_1$ & $x_2$ & $x_3$ & $x_4$\\
+\midrule
+Jacobi & 10 & 0.35131290 & 0.99892604 & -0.14035478 & 0.32853522\\
+Gauss--Seidel & 6 & 0.35131246 & 0.99894447 & -0.14040589 & 0.32857232\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ambos os métodos satisfizeram o critério de parada. Gauss--Seidel necessitou de 6 iterações, contra 10 de Jacobi, representando redução de 40\% no número de iterações para a configuração utilizada.
+
+A análise espectral forneceu
+\[
+\rho(R_J)=0.4128937087,
+\qquad
+\rho(R_{GS})=0.2019614328.
+\]
+Como ambos são inferiores a 1, os dois métodos são convergentes para o sistema considerado. O raio espectral de Gauss--Seidel é aproximadamente 51,1\% menor, coerentemente com seu comportamento assintótico mais favorável.
+
+A Figura~\ref{fig:problema1-indicadores} apresenta a evolução do erro entre aproximações consecutivas e dos resíduos $\|\mathbf b-A\mathbf x^{(k)}\|_\infty$. Esses dois indicadores não devem ser confundidos: o critério de parada utiliza a diferença entre iteradas, enquanto o resíduo mede o quanto a aproximação satisfaz o sistema original.
+
+\begin{figure}[tbp]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{convergencia_erro_jacobi_gs.pdf}
+\caption{Erro entre aproximações consecutivas.}
+\label{fig:convergencia}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{evolucao_residuo_jacobi_gs.pdf}
+\caption{Resíduo do sistema.}
+\label{fig:residuos}
+\end{subfigure}
+\caption{Evolução dos indicadores numéricos no Problema 1.}
+\label{fig:problema1-indicadores}
+\end{figure}
+
+Como fechamento da comparação, a solução de referência foi
+\[
+\mathbf{x}_{\mathrm{ref}}\approx
+\begin{bmatrix}
+0.3513154345\\
+0.9989968176\\
+-0.1404414733\\
+0.3285740653
+\end{bmatrix}.
+\]
+O resíduo da solução de referência foi nulo na precisão de exibição do notebook. Os erros diretos das soluções iterativas foram
+\[
+\|\mathbf{x}_J-\mathbf{x}_{\mathrm{ref}}\|_\infty
+=8.66938\times10^{-5},
+\]
+e
+\[
+\|\mathbf{x}_{GS}-\mathbf{x}_{\mathrm{ref}}\|_\infty
+=5.23519\times10^{-5}.
+\]
+Os erros relativos correspondentes foram $0.008678\%$ e $0.005240\%$. O resíduo final foi $5.59417\times10^{-4}$ para Jacobi e $4.38232\times10^{-4}$ para Gauss--Seidel. Assim, nesta execução, a aproximação de Gauss--Seidel apresentou erro direto aproximadamente 39,6\% menor.
+
+É importante destacar que o atendimento do critério de parada não constitui, isoladamente, uma demonstração de proximidade em relação à solução exata. Neste trabalho, a convergência é estabelecida pela análise espectral e a precisão final é avaliada adicionalmente pela comparação com a solução de referência.
+
+\subsection{Problema 2: SOR}
+
+A auditoria mostrou que $A_2$ não é simétrica e não é estritamente diagonal dominante nem por linhas nem por colunas. Portanto, a análise empírica e espectral é essencial para caracterizar o comportamento do método.
+
+Os experimentos foram executados para os oito valores de $\omega$ especificados no enunciado. Os resultados estão reunidos na Tabela~\ref{tab:sor_exp}.
+
+\begin{table}[H]
+\centering
+\caption{Experimentos do método SOR.}
+\label{tab:sor_exp}
+\small
+\begin{tabular}{crrr}
+\toprule
+$\omega$ & Situação & Iterações & Resíduo final\\
+\midrule
+0.2 & Critério satisfeito & 78 & $7.7498\times10^{-4}$\\
+0.4 & Critério satisfeito & 37 & $1.9253\times10^{-4}$\\
+0.6 & Critério satisfeito & 23 & $4.7821\times10^{-5}$\\
+1.0 & Critério satisfeito & 10 & $1.0184\times10^{-5}$\\
+1.2 & Critério satisfeito & 17 & $5.2605\times10^{-5}$\\
+1.4 & Critério satisfeito & 44 & $4.9382\times10^{-5}$\\
+1.6 & Falha numérica & 14539$^\ast$ & ---\\
+1.8 & Falha numérica & 2199$^\ast$ & ---\\
+\bottomrule
+\end{tabular}
+
+\vspace{0.25em}
+\begin{minipage}{0.92\textwidth}
+\footnotesize
+$^\ast$ Número de atualizações finitas registradas antes da ocorrência de valores não finitos. A falha ocorreu na tentativa 14540 para $\omega=1.6$ e na tentativa 2200 para $\omega=1.8$.
+\end{minipage}
+\end{table}
+
+O comportamento não foi monotônico em relação a $\omega$. O sub-relaxamento produziu convergência cada vez mais rápida à medida que $\omega$ se aproximou de 1. O menor número de iterações entre os parâmetros testados ocorreu para $\omega=1$, que corresponde exatamente ao método de Gauss--Seidel. Para $\omega=1.2$ e $\omega=1.4$, a sobre-relaxação aumentou o número de iterações.
+
+As duas execuções com maior $\omega$ apresentaram crescimento progressivo da diferença entre aproximações sucessivas até atingir valores incompatíveis com a representação em ponto flutuante. As Figuras~\ref{fig:div16} e \ref{fig:div18} registram esse crescimento em escala logarítmica.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{divergencia_sor_omega_1_6.pdf}
+\caption{$\omega=1.6$.}
+\label{fig:div16}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{divergencia_sor_omega_1_8.pdf}
+\caption{$\omega=1.8$.}
+\label{fig:div18}
+\end{subfigure}
+\caption{Crescimento da diferença entre aproximações sucessivas até a falha numérica.}
+\label{fig:divergencia}
+\end{figure}
+
+A análise espectral confirmou quantitativamente o comportamento observado. Os raios espectrais foram
+
+\begin{table}[H]
+\centering
+\caption{Raios espectrais das matrizes de iteração do SOR.}
+\label{tab:sor_spec}
+\small
+\begin{tabular}{crl}
+\toprule
+$\omega$ & $\rho(R_\omega)$ & Classificação\\
+\midrule
+0.2 & 0.8883249271 & Convergente\\
+0.4 & 0.7633296630 & Convergente\\
+0.6 & 0.6199948048 & Convergente\\
+1.0 & 0.2179820228 & Convergente\\
+1.2 & 0.4176064882 & Convergente\\
+1.4 & 0.7298548898 & Convergente\\
+1.6 & 1.0497596833 & Divergente\\
+1.8 & 1.3785000876 & Divergente\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os erros de construção das matrizes de iteração permaneceram entre $5.551\times10^{-16}$ e $3.331\times10^{-15}$, confirmando a consistência da construção em aritmética \texttt{float64}.
+
+Como $\rho(R_{1.6})>1$ e $\rho(R_{1.8})>1$, o erro iterativo não tende a zero independentemente da aproximação inicial. No experimento específico exigido pelo enunciado, iniciado em $\mathbf{x}^{(0)}=\mathbf{0}$, a divergência foi observada efetivamente. Portanto, os gráficos e os resultados espectrais sustentam a mesma conclusão por vias independentes.
+
+Para os parâmetros convergentes, o menor raio espectral entre os valores investigados ocorreu em $\omega=1$, com $\rho(R_1)=0.2179820228$. Assim, para o conjunto discreto de valores solicitado, não houve benefício de sobre-relaxação em relação a Gauss--Seidel.

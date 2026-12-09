@@ -3,22 +3,20 @@
 \subsection{Decomposição real de Schur: Problemas 1a e 1b}
 
 A redução de Hessenberg remove a entrada \(a_{31}\) que impede a aplicação direta do QR estruturado. Em seguida, o algoritmo QR com rotações de Givens convergiu em 68 iterações para a matriz triangular superior \(T\). As matrizes obtidas, apresentadas com seis casas decimais, são
-\begin{equation*}
-\setlength{\arraycolsep}{3.5pt}
+\begin{gather*}
 Q=\begin{bmatrix}
 0.414938&0.901657&-0.121827&0\\
 0.908765&-0.417248&0.007119&0\\
 0.044413&0.113666&0.992526&0\\
 0&0&0&1
-\end{bmatrix},
-\quad
+\end{bmatrix},\\[0.5em]
 T=\begin{bmatrix}
 26.685569&13.918567&20.622186&21.667775\\
 0&18.426640&34.438335&23.695891\\
 0&0&2.887791&27.550178\\
 0&0&0&34
 \end{bmatrix}.
-\end{equation*}
+\end{gather*}
 A quarta linha de \(A_1\) já apresenta desacoplamento, de modo que \(\lambda=34\) é identificável diretamente. A transformação de similaridade preserva essa estrutura.
 
 Os autovalores extraídos da diagonal de \(T\) são

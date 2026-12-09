@@ -1,0 +1,101 @@
+\section{Código computacional}
+
+\begingroup
+\tiny
+Os trechos abaixo registram os núcleos dos métodos numéricos implementados no notebook \href{https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_05_iterative_methods/scripts/implementation.ipynb}{\texttt{implementation.ipynb}}. As rotinas auxiliares de apresentação, auditoria e geração de figuras foram omitidas deste apêndice para preservar o limite de extensão.
+
+\subsection{Métodos iterativos}
+
+\begin{lstlisting}
+def jacobi(A, b, x0, tol, max_iter=10000):
+    x_old = np.asarray(x0, dtype=np.float64).copy()
+    n = len(b)
+    history = []
+
+    for k in range(1, max_iter + 1):
+        x_new = np.empty_like(x_old)
+
+        for i in range(n):
+            s = 0.0
+            for j in range(n):
+                if j != i:
+                    s += A[i, j] * x_old[j]
+            x_new[i] = (b[i] - s) / A[i, i]
+
+        erro = np.max(np.abs(x_new - x_old))
+        history.append((k, x_new.copy(), erro))
+
+        if erro <= tol:
+            return x_new, history, True
+        x_old = x_new
+
+    return x_old, history, False
+
+
+def gauss_seidel(A, b, x0, tol, max_iter=100000):
+    x_old = np.asarray(x0, dtype=np.float64).copy()
+    n = len(b)
+    history = []
+
+    for k in range(1, max_iter + 1):
+        x_new = x_old.copy()
+
+        for i in range(n):
+            s1 = sum(A[i, j] * x_new[j] for j in range(i))
+            s2 = sum(A[i, j] * x_old[j]
+                     for j in range(i + 1, n))
+            x_new[i] = (b[i] - s1 - s2) / A[i, i]
+
+        erro = np.max(np.abs(x_new - x_old))
+        history.append((k, x_new.copy(), erro))
+
+        if erro <= tol:
+            return x_new, history, True
+        x_old = x_new
+
+    return x_old, history, False
+\end{lstlisting}
+
+\subsection{SOR}
+
+\begin{lstlisting}
+def sor(A, b, x0, tol, omega, max_iter=100000):
+    x_old = np.asarray(x0, dtype=np.float64).copy()
+    n = A.shape[0]
+    history = []
+
+    for k in range(1, max_iter + 1):
+        x_new = x_old.copy()
+
+        for i in range(n):
+            s1 = sum(A[i, j] * x_new[j] for j in range(i))
+            s2 = sum(A[i, j] * x_old[j]
+                     for j in range(i + 1, n))
+
+            x_hat = (b[i] - s1 - s2) / A[i, i]
+            x_new[i] = x_old[i] + omega * (x_hat - x_old[i])
+
+        if not np.all(np.isfinite(x_new)):
+            return x_old, history, False, "non_finite"
+
+        erro = np.max(np.abs(x_new - x_old))
+
+        if not np.isfinite(erro):
+            return x_old, history, False, "non_finite"
+
+        history.append((k, x_new.copy(), erro))
+
+        if erro <= tol:
+            return x_new, history, True, "converged"
+
+        x_old = x_new
+
+    return x_old, history, False, "max_iter"
+\end{lstlisting}
+
+\subsection{Construção da matriz de iteração SOR}
+
+A matriz de iteração do SOR foi construída no notebook por substituição progressiva, resolvendo
+$(D+\omega L)R_\omega=(1-\omega)D-\omega U$ sem o cálculo explícito da inversa. O código completo permanece no notebook do projeto.
+
+\endgroup
