@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 import numpy as np
 from IPython.display import Latex, Math, display
+from dataclasses import dataclass
 
 
 def _fmt_fixed(val: float, decimals: int) -> str:
@@ -572,3 +573,321 @@ def plot_residual_convergence(
     if save_path:
         plt.savefig(save_path, bbox_inches="tight")
     plt.show()
+
+@dataclass(frozen=True)
+class ReferenceSolutionAudit:
+    """Estrutura imutável que consolida a solução de referência e seus resíduos."""
+
+    x_ref: np.ndarray
+    residual_inf: float | None = None
+    relative_residual_inf: float | None = None
+
+
+def _audit_reference_solution(
+    x_ref: np.ndarray,
+    A: np.ndarray | None = None,
+    b: np.ndarray | None = None,
+) -> ReferenceSolutionAudit:
+    """
+    Valida invariantes dimensionais e calcula os resíduos absoluto e relativo
+    na norma infinito quando A e b são fornecidos.
+    """
+    x_arr = np.asarray(x_ref, dtype=np.float64).ravel()
+    if x_arr.size == 0:
+        raise ValueError("O vetor x_ref não pode ser vazio.")
+
+    if (A is None) ^ (b is None):
+        raise ValueError(
+            "Forneça ambos A e b para auditar o resíduo, ou omita ambos."
+        )
+
+    if A is None and b is None:
+        return ReferenceSolutionAudit(x_ref=x_arr)
+
+    A_mat = np.asarray(A, dtype=np.float64)
+    b_vec = np.asarray(b, dtype=np.float64).ravel()
+
+    if A_mat.ndim != 2 or A_mat.shape[0] != A_mat.shape[1]:
+        raise ValueError(
+            f"A matriz A deve ser quadrada; recebido shape {A_mat.shape}."
+        )
+    if A_mat.shape[0] != x_arr.size or b_vec.size != x_arr.size:
+        raise ValueError(
+            f"Dimensões incompatíveis: A={A_mat.shape}, b={b_vec.shape}, x_ref={x_arr.shape}."
+        )
+
+    residual_vec = b_vec - A_mat @ x_arr
+    res_inf = float(np.max(np.abs(residual_vec)))
+    b_inf = float(np.max(np.abs(b_vec)))
+    rel_res_inf = res_inf / b_inf if b_inf > 0.0 else 0.0
+
+    return ReferenceSolutionAudit(
+        x_ref=x_arr,
+        residual_inf=res_inf,
+        relative_residual_inf=rel_res_inf,
+    )
+
+
+def build_reference_solution_tex(
+    audit: ReferenceSolutionAudit,
+    *,
+    method_label: str = "Fatoração LU com pivoteamento parcial (LAPACK dgesv)",
+    solution_symbol: str = r"\mathbf{x}_{\mathrm{ref}}",
+    vec_decimals: int = 10,
+    err_sig_digits: int = 5,
+    table_vector_gap: str = "2.2em",
+) -> str:
+    """
+    Função pura que gera o bloco LaTeX (compatível com KaTeX/MathJax) para a
+    solução de referência e, quando presentes, seus resíduos de verificação.
+    """
+    x_tex = _column_vector_tex(audit.x_ref, vec_decimals)
+
+    rows: list[str] = [
+        f"\\text{{Método direto}} & \\text{{{method_label}}} \\\\",
+        f"\\text{{Dimensão do sistema}} & {audit.x_ref.size} \\\\",
+    ]
+
+    if audit.residual_inf is not None:
+        res_tex = _fmt_sci(audit.residual_inf, err_sig_digits)
+        rows.append(
+            f"\\text{{Resíduo absoluto }}\\, (\\|\\mathbf{{b}} - \\mathbf{{A}}{solution_symbol}\\|_\\infty) & {res_tex} \\\\"
+        )
+
+    if audit.relative_residual_inf is not None:
+        rel_tex = _fmt_sci(audit.relative_residual_inf, err_sig_digits)
+        rows.append(
+            f"\\text{{Resíduo relativo }}\\, (\\|\\mathbf{{r}}\\|_\\infty / \\|\\mathbf{{b}}\\|_\\infty) & {rel_tex} \\\\"
+        )
+
+    table_tex = (
+        "\\begin{array}{lr}\n"
+        "\\hline\n"
+        "\\text{Grandeza} & \\text{Valor} \\\\\n"
+        "\\hline\n"
+        + "\n".join(rows)
+        + "\n\\hline\n"
+        "\\end{array}"
+    )
+
+    return (
+        "$$\n"
+        "\\begin{array}{c}\n"
+        "\\text{Solução numérica de referência} \\\\[1.0em]\n"
+        f"{table_tex} \\\\[{table_vector_gap}]\n"
+        f"{solution_symbol} \\approx {x_tex}\n"
+        "\\end{array}\n"
+        "$$"
+    )
+
+
+def display_reference_solution(
+    x_ref: np.ndarray,
+    *,
+    A: np.ndarray | None = None,
+    b: np.ndarray | None = None,
+    method_label: str = "Fatoração LU com pivoteamento parcial (LAPACK dgesv)",
+    solution_symbol: str = r"\mathbf{x}_{\mathrm{ref}}",
+    vec_decimals: int = 10,
+    err_sig_digits: int = 5,
+    table_vector_gap: str = "2.2em",
+    caption: str | None = None,
+) -> None:
+    """
+    Exibe em LaTeX a solução numérica de referência x_ref no mesmo padrão
+    editorial minimalista adotado para os métodos iterativos.
+    """
+    audit = _audit_reference_solution(x_ref, A=A, b=b)
+    full_tex = build_reference_solution_tex(
+        audit,
+        method_label=method_label,
+        solution_symbol=solution_symbol,
+        vec_decimals=vec_decimals,
+        err_sig_digits=err_sig_digits,
+        table_vector_gap=table_vector_gap,
+    )
+
+    display(Latex(full_tex))
+
+    if caption:
+        cap_tex = _normalize_caption_math(caption)
+        display(Math(r"\scriptstyle " + cap_tex))
+
+@dataclass(frozen=True)
+class ReferenceComparisonMetrics:
+    """Métricas numéricas comparando Jacobi e Gauss-Seidel à solução de referência."""
+
+    iters_jacobi: int
+    iters_gs: int
+    direct_error_jacobi: float
+    direct_error_gs: float
+    relative_error_jacobi: float
+    relative_error_gs: float
+    residual_jacobi: float
+    residual_gs: float
+    difference_methods: float
+    error_reduction_pct: float
+    residual_ref: float
+
+
+def compute_reference_comparison(
+    A: np.ndarray,
+    b: np.ndarray,
+    x_jacobi: np.ndarray,
+    hist_jacobi: list,
+    x_gs: np.ndarray,
+    hist_gs: list,
+    x_ref: np.ndarray,
+) -> ReferenceComparisonMetrics:
+    """
+    Calcula os erros diretos e relativos na norma infinito em relação a x_ref,
+    os resíduos finais na norma infinito, a diferença entre os métodos, a redução
+    percentual do erro direto de Gauss-Seidel e o resíduo da referência.
+    """
+    A_mat = np.asarray(A, dtype=np.float64)
+    b_vec = np.asarray(b, dtype=np.float64).ravel()
+    xj = np.asarray(x_jacobi, dtype=np.float64).ravel()
+    xg = np.asarray(x_gs, dtype=np.float64).ravel()
+    xref = np.asarray(x_ref, dtype=np.float64).ravel()
+
+    n = xref.size
+    if n == 0:
+        raise ValueError("O vetor de referência x_ref não pode ser vazio.")
+    if A_mat.ndim != 2 or A_mat.shape != (n, n):
+        raise ValueError(f"Esperada matriz A de forma ({n}, {n}); recebido {A_mat.shape}.")
+    if b_vec.size != n or xj.size != n or xg.size != n:
+        raise ValueError("Dimensões incompatíveis entre A, b, x_jacobi, x_gs e x_ref.")
+
+    err_j = float(np.linalg.norm(xj - xref, ord=np.inf))
+    err_gs = float(np.linalg.norm(xg - xref, ord=np.inf))
+
+    norm_ref = float(np.linalg.norm(xref, ord=np.inf))
+    if norm_ref == 0.0:
+        raise ValueError("A norma infinito de x_ref é zero; erro relativo indefinido.")
+
+    rel_j = err_j / norm_ref
+    rel_gs = err_gs / norm_ref
+
+    res_j = float(np.linalg.norm(b_vec - A_mat @ xj, ord=np.inf))
+    res_gs = float(np.linalg.norm(b_vec - A_mat @ xg, ord=np.inf))
+    res_ref = float(np.linalg.norm(b_vec - A_mat @ xref, ord=np.inf))
+
+    diff_methods = float(np.linalg.norm(xj - xg, ord=np.inf))
+
+    if err_j == 0.0:
+        reduction_pct = 0.0 if err_gs == 0.0 else float("-inf")
+    else:
+        reduction_pct = 100.0 * (1.0 - err_gs / err_j)
+
+    return ReferenceComparisonMetrics(
+        iters_jacobi=len(hist_jacobi),
+        iters_gs=len(hist_gs),
+        direct_error_jacobi=err_j,
+        direct_error_gs=err_gs,
+        relative_error_jacobi=rel_j,
+        relative_error_gs=rel_gs,
+        residual_jacobi=res_j,
+        residual_gs=res_gs,
+        difference_methods=diff_methods,
+        error_reduction_pct=reduction_pct,
+        residual_ref=res_ref,
+    )
+
+
+def build_reference_comparison_tex(
+    metrics: ReferenceComparisonMetrics,
+    *,
+    err_sig_digits: int = 5,
+    rel_decimals: int = 6,
+) -> str:
+    """
+    Função pura que constrói o bloco LaTeX minimalista da comparação com x_ref
+    e das grandezas complementares de auditoria.
+    """
+    ej_tex = _fmt_sci(metrics.direct_error_jacobi, err_sig_digits)
+    egs_tex = _fmt_sci(metrics.direct_error_gs, err_sig_digits)
+
+    rel_j_tex = f"{100.0 * metrics.relative_error_jacobi:.{rel_decimals}f}\\%"
+    rel_gs_tex = f"{100.0 * metrics.relative_error_gs:.{rel_decimals}f}\\%"
+
+    rj_tex = _fmt_sci(metrics.residual_jacobi, err_sig_digits)
+    rgs_tex = _fmt_sci(metrics.residual_gs, err_sig_digits)
+
+    diff_tex = _fmt_sci(metrics.difference_methods, err_sig_digits)
+    red_tex = f"{metrics.error_reduction_pct:.2f}\\%"
+    rref_tex = _fmt_sci(metrics.residual_ref, err_sig_digits)
+
+    table_tex = (
+        "\\begin{array}{lrr}\n"
+        "\\hline\n"
+        "\\text{Grandeza} & \\text{Jacobi} & \\text{Gauss-Seidel} \\\\\n"
+        "\\hline\n"
+        f"\\text{{Número de iterações}} & {metrics.iters_jacobi} & {metrics.iters_gs} \\\\\n"
+        f"\\text{{Erro direto }}\\, (\\|\\mathbf{{x}} - \\mathbf{{x}}_{{\\mathrm{{ref}}}}\\|_\\infty) & {ej_tex} & {egs_tex} \\\\\n"
+        f"\\text{{Erro relativo (}}\\%\\text{{)}} & {rel_j_tex} & {rel_gs_tex} \\\\\n"
+        f"\\text{{Resíduo final }}\\, (\\|\\mathbf{{b}} - \\mathbf{{A}}\\mathbf{{x}}\\|_\\infty) & {rj_tex} & {rgs_tex} \\\\\n"
+        "\\hline\n"
+        "\\end{array}"
+    )
+
+    aux_table_tex = (
+        "\\begin{array}{lr}\n"
+        "\\hline\n"
+        "\\text{Indicador complementar} & \\text{Valor} \\\\\n"
+        "\\hline\n"
+        f"\\text{{Diferença entre aproximações }}\\, (\\|\\mathbf{{x}}_J - \\mathbf{{x}}_{{\\mathrm{{GS}}}}\\|_\\infty) & {diff_tex} \\\\\n"
+        f"\\text{{Redução do erro direto (Gauss-Seidel vs. Jacobi)}} & {red_tex} \\\\\n"
+        f"\\text{{Resíduo da referência }}\\, (\\|\\mathbf{{b}} - \\mathbf{{A}}\\mathbf{{x}}_{{\\mathrm{{ref}}}}\\|_\\infty) & {rref_tex} \\\\\n"
+        "\\hline\n"
+        "\\end{array}"
+    )
+
+    return (
+        "$$\n"
+        "\\begin{array}{c}\n"
+        "\\text{Comparação com a solução de referência} \\\\[1.0em]\n"
+        f"{table_tex} \\\\[1.8em]\n"
+        f"{aux_table_tex}\n"
+        "\\end{array}\n"
+        "$$"
+    )
+
+
+def display_reference_comparison(
+    A: np.ndarray,
+    b: np.ndarray,
+    x_jacobi: np.ndarray,
+    hist_jacobi: list,
+    x_gs: np.ndarray,
+    hist_gs: list,
+    x_ref: np.ndarray,
+    *,
+    err_sig_digits: int = 5,
+    rel_decimals: int = 6,
+    caption: str | None = None,
+) -> ReferenceComparisonMetrics:
+    """
+    Calcula e exibe de forma minimalista em LaTeX a comparação das soluções
+    iterativas em relação à solução de referência x_ref, retornando as métricas.
+    """
+    metrics = compute_reference_comparison(
+        A=A,
+        b=b,
+        x_jacobi=x_jacobi,
+        hist_jacobi=hist_jacobi,
+        x_gs=x_gs,
+        hist_gs=hist_gs,
+        x_ref=x_ref,
+    )
+    tex_block = build_reference_comparison_tex(
+        metrics,
+        err_sig_digits=err_sig_digits,
+        rel_decimals=rel_decimals,
+    )
+    display(Latex(tex_block))
+
+    if caption:
+        cap_tex = _normalize_caption_math(caption)
+        display(Math(r"\scriptstyle " + cap_tex))
+
+    return metrics
