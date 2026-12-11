@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAP0201 — Computational Matrix Methods | Academic Portfolio</title>
+    <meta name="description"
+        content="Academic and computational portfolio for MAP0201 — Computational Matrix Methods (PPGMAP / UFRGS) by Éderson Passos Silva.">
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="header-kicker">Graduate Program in Applied Mathematics (PPGMAP) · Federal University of Rio Grande
+                do Sul (UFRGS)</p>
+            <h1 class="site-title">MAP0201 — Computational Matrix Methods</h1>
+            <p class="header-meta">
+                <span><strong>Author:</strong> Éderson Passos Silva</span>
+                <span><strong>Registration:</strong> 00318375</span>
+                <span><strong>Repository:</strong> <a
+                        href="https://github.com/Ederson-Passos/computational-matrix-methods" target="_blank"
+                        rel="noopener noreferrer">github.com/Ederson-Passos/computational-matrix-methods</a></span>
+            </p>
+        </div>
+    </header>
+
+    <!-- Primary Navigation (7 Tabs) -->
+    <div class="primary-nav-wrapper">
+        <nav class="primary-nav" role="tablist" aria-label="Course Units">
+            <button class="nav-tab" role="tab" id="tab-overview" aria-selected="true" aria-controls="overview"
+                data-tab-target="overview">Course Overview</button>
+            <button class="nav-tab" role="tab" id="tab-unit-1" aria-selected="false" aria-controls="unit-1"
+                data-tab-target="unit-1">Unit 1 — Matrix Analysis &amp; SVD</button>
+            <button class="nav-tab" role="tab" id="tab-unit-2" aria-selected="false" aria-controls="unit-2"
+                data-tab-target="unit-2">Unit 2 — Direct Methods</button>
+            <button class="nav-tab" role="tab" id="tab-unit-3" aria-selected="false" aria-controls="unit-3"
+                data-tab-target="unit-3">Unit 3 — Orthogonalization &amp; LS</button>
+            <button class="nav-tab" role="tab" id="tab-unit-4" aria-selected="false" aria-controls="unit-4"
+                data-tab-target="unit-4">Unit 4 — Eigenvalue Problems</button>
+            <button class="nav-tab" role="tab" id="tab-unit-5" aria-selected="false" aria-controls="unit-5"
+                data-tab-target="unit-5">Unit 5 — Iterative Methods</button>
+            <button class="nav-tab" role="tab" id="tab-references" aria-selected="false" aria-controls="references"
+                data-tab-target="references">References</button>
+        </nav>
+    </div>
+
+    <!-- Contextual Subsection Bar (populated dynamically per active tab) -->
+    <div class="subnav-wrapper" aria-label="Section navigation">
+        <div class="subnav-inner" id="contextual-subnav"></div>
+    </div>
+
+    <main id="main-content" class="site-main">
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: COURSE OVERVIEW                                              -->
+        <!-- =================================================================== -->
+        <article id="overview" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-overview">
+            <header class="panel-header">
+                <p class="panel-eyebrow">Academic &amp; Computational Documentation</p>
+                <h1>Course Overview</h1>
+                <p class="panel-lead">
+                    This portfolio documents the theoretical formulations, numerical algorithms, Python implementations,
+                    and validation experiments developed throughout <strong>MAP0201 — Computational Matrix
+                        Methods</strong> at the Graduate Program in Applied Mathematics (PPGMAP), UFRGS.
+                </p>
+            </header>
+
+            <section class="content-section">
+                <h2 id="overview-scope" data-short-title="Purpose">Scope &amp; Methodology</h2>
+                <p>
+                    Each unit bridges four pillars of numerical linear algebra: rigorous mathematical formulation,
+                    algorithmic structure and complexity, independent from-scratch computational implementation, and
+                    quantitative verification against analytical solutions or reference solvers.
+                </p>
+                <div class="table-wrapper">
+                    <table class="booktabs">
+                        <thead>
+                            <tr>
+                                <th>Attribute</th>
+                                <th>Specification</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Course</td>
+                                <td>MAP0201 — Computational Matrix Methods</td>
+                            </tr>
+                            <tr>
+                                <td>Graduate Program</td>
+                                <td>PPGMAP — Graduate Program in Applied Mathematics</td>
+                            </tr>
+                            <tr>
+                                <td>Institution</td>
+                                <td>Universidade Federal do Rio Grande do Sul (UFRGS)</td>
+                            </tr>
+                            <tr>
+                                <td>Author</td>
+                                <td>Éderson Passos Silva (Registration: 00318375)</td>
+                            </tr>
+                            <tr>
+                                <td>Core Artifacts</td>
+                                <td>5 computational reports (LaTeX/PDF), Jupyter notebooks, modular Python scripts,
+                                    automated test suites, and visual diagnostics</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 id="overview-units" data-short-title="Units">Course Units</h2>
+                <div class="unit-index">
+                    <div class="unit-row">
+                        <span class="unit-row-num">Unit 1</span>
+                        <div>
+                            <p class="unit-row-title">Matrix Analysis and Singular Value Decomposition</p>
+                            <p class="unit-row-desc">Induced and Frobenius norms, full SVD reconstruction on a discrete
+                                rectangular matrix, and low-rank spectral compression of a 200 × 200 mathematical image.
+                            </p>
+                        </div>
+                        <button class="btn-link" type="button" data-jump-tab="unit-1">Explore Unit 1</button>
+                    </div>
+
+                    <div class="unit-row">
+                        <span class="unit-row-num">Unit 2</span>
+                        <div>
+                            <p class="unit-row-title">Direct Methods and Cholesky Factorization</p>
+                            <p class="unit-row-desc">Manual Cholesky factorization A = LLᵀ for SPD systems, conditioning
+                                audit, and finite-difference steady-state heat conduction with discretization-PDE
+                                consistency analysis.</p>
+                        </div>
+                        <button class="btn-link" type="button" data-jump-tab="unit-2">Explore Unit 2</button>
+                    </div>
+
+                    <div class="unit-row">
+                        <span class="unit-row-num">Unit 3</span>
+                        <div>
+                            <p class="unit-row-title">Orthogonalization and Least Squares</p>
+                            <p class="unit-row-desc">QR factorization via orthogonal transformations applied to an
+                                overdetermined 5 × 4 system and quadratic polynomial regression without forming normal
+                                equations.</p>
+                        </div>
+                        <button class="btn-link" type="button" data-jump-tab="unit-3">Explore Unit 3</button>
+                    </div>
+
+                    <div class="unit-row">
+                        <span class="unit-row-num">Unit 4</span>
+                        <div>
+                            <p class="unit-row-title">Eigenvalue Problems</p>
+                            <p class="unit-row-desc">Upper Hessenberg reduction, QR iterations with Givens rotations and
+                                deflation for Real Schur decomposition, non-normality sensitivity, and dominant
+                                eigenvalue estimation via the Power Method.</p>
+                        </div>
+                        <button class="btn-link" type="button" data-jump-tab="unit-4">Explore Unit 4</button>
+                    </div>
+
+                    <div class="unit-row">
+                        <span class="unit-row-num">Unit 5</span>
+                        <div>
+                            <p class="unit-row-title">Iterative Methods and Krylov Subspaces</p>
+                            <p class="unit-row-desc">Stationary splitting methods (Jacobi, Gauss–Seidel, SOR), spectral
+                                radius diagnostics for convergence and divergence, plus a complementary synthesis on
+                                Gradient, Conjugate Gradient, and preconditioning.</p>
+                        </div>
+                        <button class="btn-link" type="button" data-jump-tab="unit-5">Explore Unit 5</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 id="overview-topics" data-short-title="Mathematical Topics">Mathematical Topics Addressed</h2>
+                <ul class="topics-columns">
+                    <li>Matrix analysis and induced/Frobenius norms</li>
+                    <li>Singular Value Decomposition (SVD) and Eckart–Young–Mirsky approximation</li>
+                    <li>Direct methods for linear systems</li>
+                    <li>Cholesky factorization for symmetric positive-definite matrices</li>
+                    <li>Orthogonalization and QR factorization</li>
+                    <li>Linear and polynomial least-squares problems</li>
+                    <li>Eigenvalue problems and similarity transformations</li>
+                    <li>Real Schur decomposition and non-normal sensitivity</li>
+                    <li>Power method and Rayleigh quotient estimation</li>
+                    <li>Stationary iterative methods (Jacobi, Gauss–Seidel, SOR)</li>
+                    <li>Spectral convergence analysis via iteration matrices</li>
+                    <li>Krylov subspaces, Gradient, Conjugate Gradient, and preconditioning</li>
+                </ul>
+            </section>
+        </article>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: UNIT 1 — MATRIX ANALYSIS AND SVD                             -->
+        <!-- =================================================================== -->
+        <article id="unit-1" class="tab-panel" role="tabpanel" aria-labelledby="tab-unit-1" hidden>
+            <header class="panel-header">
+                <p class="panel-eyebrow">Unit 01 · Computational Work 1</p>
+                <h1>Matrix Analysis and Singular Value Decomposition</h1>
+                <p class="panel-lead">
+                    Investigation of matrix norms, full Singular Value Decomposition, exact reconstruction, and optimal
+                    low-rank approximation in both discrete rectangular matrices and a structured 200 × 200 mathematical
+                    image.
+                </p>
+            </header>
+
+            <section class="content-section">
+                <h2 id="u1-formulation" data-short-title="Formulation">Mathematical Formulation</h2>
+                <p>
+                    For a rectangular matrix <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>A</mi>
+                        <mo>∈</mo>
+                        <msup>
+                            <mi>ℝ</mi>
+                            <mrow>
+                                <mi>m</mi>
+                                <mo>×</mo>
+                                <mi>n</mi>
+                            </mrow>
+                        </msup>
+                    </math>, the Singular Value Decomposition expresses the linear operator in orthonormal bases of its
+                    domain and codomain:
+                </p>
+                <div class="math-block">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                        <mi>A</mi>
+                        <mo>=</mo>
+                        <mi>U</mi>
+                        <mi>Σ</mi>
+                        <msup>
+                            <mi>V</mi>
+                            <mi>T</mi>
+                        </msup>
+                        <mo>=</mo>
+                        <munderover>
+                            <mo>∑</mo>
+                            <mrow>
+                                <mi>i</mi>
+                                <mo>=</mo>
+                                <mn>1</mn>
+                            </mrow>
+                            <mi>r</mi>
+                        </munderover>
+                        <msub>
+                            <mi>σ</mi>
+                            <mi>i</mi>
+                        </msub>
+                        <msub>
+                            <mi>u</mi>
+                            <mi>i</mi>
+                        </msub>
+                        <msubsup>
+                            <mi>v</mi>
+                            <mi>i</mi>
+                            <mi>T</mi>
+                        </msubsup>
+                        <mo>,</mo>
+                        <mspace width="1.2em" />
+                        <msub>
+                            <mi>σ</mi>
+                            <mn>1</mn>
+                        </msub>
+                        <mo>≥</mo>
+                        <msub>
+                            <mi>σ</mi>
+                            <mn>2</mn>
+                        </msub>
+                        <mo>≥</mo>
+                        <mo>⋯</mo>
+                        <mo>≥</mo>
+                        <msub>
+                            <mi>σ</mi>
+                            <mi>r</mi>
+                        </msub>
+                        <mo>&gt;</mo>
+                        <mn>0</mn>
+                    </math>
+                    <span class="eq-number">(1.1)</span>
+                </div>
+                <p>
+                    The best rank-<math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>k</mi>
+                    </math> approximation <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <msub>
+                            <mi>A</mi>
+                            <mi>k</mi>
+                        </msub>
+                    </math> under both the spectral norm and the Frobenius norm satisfies the Eckart–Young–Mirsky error
+                    identities:
+                </p>
+                <div class="math-block">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                        <msub>
+                            <mrow>
+                                <mo>‖</mo>
+                                <mi>A</mi>
+                                <mo>−</mo>
+                                <msub>
+                                    <mi>A</mi>
+                                    <mi>k</mi>
+                                </msub>
+                                <mo>‖</mo>
+                            </mrow>
+                            <mn>2</mn>
+                        </msub>
+                        <mo>=</mo>
+                        <msub>
+                            <mi>σ</mi>
+                            <mrow>
+                                <mi>k</mi>
+                                <mo>+</mo>
+                                <mn>1</mn>
+                            </mrow>
+                        </msub>
+                        <mo>,</mo>
+                        <mspace width="1.5em" />
+                        <msub>
+                            <mrow>
+                                <mo>‖</mo>
+                                <mi>A</mi>
+                                <mo>−</mo>
+                                <msub>
+                                    <mi>A</mi>
+                                    <mi>k</mi>
+                                </msub>
+                                <mo>‖</mo>
+                            </mrow>
+                            <mi>F</mi>
+                        </msub>
+                        <mo>=</mo>
+                        <msqrt>
+                            <munderover>
+                                <mo>∑</mo>
+                                <mrow>
+                                    <mi>i</mi>
+                                    <mo>=</mo>
+                                    <mi>k</mi>
+                                    <mo>+</mo>
+                                    <mn>1</mn>
+                                </mrow>
+                                <mi>r</mi>
+                            </munderover>
+                            <msubsup>
+                                <mi>σ</mi>
+                                <mi>i</mi>
+                                <mn>2</mn>
+                            </msubsup>
+                        </msqrt>
+                    </math>
+                    <span class="eq-number">(1.2)</span>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u1-exp1" data-short-title="Experiment 1">Experiment 1 — Pseudo-Random Matrix (<math
+                        xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>A</mi>
+                        <mo>∈</mo>
+                        <msup>
+                            <mi>ℝ</mi>
+                            <mrow>
+                                <mn>8</mn>
+                                <mo>×</mo>
+                                <mn>16</mn>
+                            </mrow>
+                        </msup>
+                    </math>)</h2>
+                <p>
+                    A pseudo-random matrix <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>A</mi>
+                        <mo>∈</mo>
+                        <msup>
+                            <mi>ℝ</mi>
+                            <mrow>
+                                <mn>8</mn>
+                                <mo>×</mo>
+                                <mn>16</mn>
+                            </mrow>
+                        </msup>
+                    </math> with discrete entries in <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mo>{</mo>
+                        <mo>−</mo>
+                        <mn>1</mn>
+                        <mo>,</mo>
+                        <mn>0</mn>
+                        <mo>,</mo>
+                        <mn>1</mn>
+                        <mo>}</mo>
+                    </math> is analyzed via its induced 1-norm, 2-norm, <math
+                        xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mo>∞</mo>
+                    </math>-norm, Frobenius norm, full SVD spectrum, exact reconstruction error, and rank-4 truncation.
+                </p>
+                <div class="pending-data">
+                    <strong>[INSERIR DADOS VERIFICADOS — UNIDADE 1]:</strong> Preencher a tabela abaixo com os valores
+                    exatos de <code>experiments/unit_01_matrix_analysis/results/tex_tables/question1*.tex</code> e
+                    <code>sections/03_results_discussion.tex</code>.
+                </div>
+                <div class="table-wrapper" id="u1-table-1">
+                    <div class="table-toolbar">
+                        <p class="table-caption"><strong>Table 1.1:</strong> Computed matrix norms, singular values, and
+                            rank-4 truncation errors for <math xmlns="http://www.w3.org/1998/Math/MathML">
+                                <mi>A</mi>
+                                <mo>∈</mo>
+                                <msup>
+                                    <mi>ℝ</mi>
+                                    <mrow>
+                                        <mn>8</mn>
+                                        <mo>×</mo>
+                                        <mn>16</mn>
+                                    </mrow>
+                                </msup>
+                            </math>.</p>
+                        <button class="btn-subtle" type="button" data-expand-target="#u1-table-1"
+                            data-expand-title="Table 1.1 — Matrix Norms and SVD">Expand</button>
+                    </div>
+                    <table class="booktabs">
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Mathematical Definition</th>
+                                <th class="num">Computed Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Induced 1-norm</td>
+                                <td>Max column absolute sum</td>
+                                <td class="num">[valor real]</td>
+                            </tr>
+                            <tr>
+                                <td>Induced 2-norm</td>
+                                <td>Largest singular value σ₁</td>
+                                <td class="num">[valor real]</td>
+                            </tr>
+                            <tr>
+                                <td>Induced ∞-norm</td>
+                                <td>Max row absolute sum</td>
+                                <td class="num">[valor real]</td>
+                            </tr>
+                            <tr>
+                                <td>Frobenius norm</td>
+                                <td>(∑ σᵢ²)¹/²</td>
+                                <td class="num">[valor real]</td>
+                            </tr>
+                            <tr>
+                                <td>Full SVD reconstruction error</td>
+                                <td>‖A − UΣVᵀ‖_F</td>
+                                <td class="num">[valor real]</td>
+                            </tr>
+                            <tr>
+                                <td>Rank-4 approximation error</td>
+                                <td>‖A − A₄‖_F</td>
+                                <td class="num">[valor real]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u1-exp2" data-short-title="Experiment 2 & Figures">Experiment 2 — 200 × 200 Mathematical Image
+                    &amp; Spectral Compression</h2>
+                <p>
+                    The second experiment applies SVD to a structured <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mn>200</mn>
+                        <mo>×</mo>
+                        <mn>200</mn>
+                    </math> mathematical image, quantifying singular-value decay, cumulative spectral energy, rank
+                    truncation, and Frobenius reconstruction error across increasing ranks <math
+                        xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>k</mi>
+                    </math>.
+                </p>
+
+                <div class="figure-grid">
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_01/mathematical_image_A.png"
+                            alt="Structured 200x200 mathematical image A" loading="lazy">
+                        <figcaption><strong>Figure 1.1:</strong> Original structured <math
+                                xmlns="http://www.w3.org/1998/Math/MathML">
+                                <mn>200</mn>
+                                <mo>×</mo>
+                                <mn>200</mn>
+                            </math> mathematical image matrix <math xmlns="http://www.w3.org/1998/Math/MathML">
+                                <mi>A</mi>
+                            </math>.</figcaption>
+                    </figure>
+
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_01/svd_spectrum.png"
+                            alt="Singular value spectrum and cumulative spectral energy" loading="lazy">
+                        <figcaption><strong>Figure 1.2:</strong> Singular-value spectrum decay and cumulative spectral
+                            energy profile.</figcaption>
+                    </figure>
+
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_01/error_vs_k.png"
+                            alt="Frobenius reconstruction error versus truncation rank k" loading="lazy">
+                        <figcaption><strong>Figure 1.3:</strong> Frobenius reconstruction error as a function of
+                            truncation rank <math xmlns="http://www.w3.org/1998/Math/MathML">
+                                <mi>k</mi>
+                            </math>.</figcaption>
+                    </figure>
+
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_01/visual_comparison_k.png"
+                            alt="Visual comparison of rank-k SVD reconstructions" loading="lazy">
+                        <figcaption><strong>Figure 1.4:</strong> Visual comparison of low-rank approximations <math
+                                xmlns="http://www.w3.org/1998/Math/MathML">
+                                <msub>
+                                    <mi>A</mi>
+                                    <mi>k</mi>
+                                </msub>
+                            </math> across selected ranks.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="pending-data">
+                    <strong>[INSERIR DADOS VERIFICADOS — UNIDADE 1, EXP. 2]:</strong> Inserir os valores numéricos de
+                    energia cumulativa e erro de Frobenius extraídos de
+                    <code>results/tex_tables/question2a_answer.tex</code> e <code>question2bc_answer.tex</code>.
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u1-code" data-short-title="Implementation">Implementation</h2>
+                <details class="code-disclosure">
+                    <summary>
+                        <span>Matrix Norms &amp; SVD Reconstruction Excerpt</span>
+                        <span
+                            class="code-file-meta">experiments/unit_01_matrix_analysis/notebooks/tc1_resolution.ipynb</span>
+                    </summary>
+                    <div class="code-body">
+                        <div class="code-toolbar">
+                            <a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_01_matrix_analysis/notebooks/tc1_resolution.ipynb"
+                                target="_blank" rel="noopener noreferrer">Open full notebook on GitHub ↗</a>
+                            <div class="code-actions">
+                                <button class="btn-subtle" type="button" data-copy-code>Copy</button>
+                                <button class="btn-subtle" type="button" data-expand-target="#u1-code-block"
+                                    data-expand-title="Unit 1 — tc1_resolution.ipynb">Expand</button>
+                            </div>
+                        </div>
+                        <pre class="code-block"
+                            id="u1-code-block"><code class="language-python"># [INSERIR TRECHO EXATO DE tc1_resolution.ipynb: cálculo de normas e reconstrução SVD]</code></pre>
+                    </div>
+                </details>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u1-resources" data-short-title="Resources">Resources</h2>
+                <ul class="resource-list">
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_01_matrix_analysis/notebooks/tc1_resolution.ipynb"
+                            target="_blank" rel="noopener noreferrer">Computational Notebook
+                            (tc1_resolution.ipynb)</a><span class="resource-tag">Notebook</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_01_matrix_analysis/Computational_Work_1_Matrix_Norms_EdersonPassosSilva/main.pdf"
+                            target="_blank" rel="noopener noreferrer">Computational Work 1 Report (main.pdf)</a><span
+                            class="resource-tag">PDF Report</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/tree/main/experiments/unit_01_matrix_analysis/Computational_Work_1_Matrix_Norms_EdersonPassosSilva"
+                            target="_blank" rel="noopener noreferrer">LaTeX Source Files &amp; Bibliography</a><span
+                            class="resource-tag">LaTeX</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/tree/main/experiments/unit_01_matrix_analysis/results/tex_tables"
+                            target="_blank" rel="noopener noreferrer">Generated LaTeX Result Tables</a><span
+                            class="resource-tag">Tables</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_01_matrix_analysis/course_material/TC1%20(6).pdf"
+                            target="_blank" rel="noopener noreferrer">Course Assignment (TC1)</a><span
+                            class="resource-tag">Assignment</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_01_matrix_analysis/course_material/lectures/SVD.pdf"
+                            target="_blank" rel="noopener noreferrer">Lecture Notes: SVD</a><span
+                            class="resource-tag">Lecture</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_01_matrix_analysis/course_material/lectures/normas_vet_mat.pdf"
+                            target="_blank" rel="noopener noreferrer">Lecture Notes: Vector &amp; Matrix Norms</a><span
+                            class="resource-tag">Lecture</span></li>
+                </ul>
+            </section>
+        </article>
+
+        <!-- =================================================================== -->
+        <!-- TAB 3: UNIT 2 — DIRECT METHODS                                      -->
+        <!-- =================================================================== -->
+        <article id="unit-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-unit-2" hidden>
+            <header class="panel-header">
+                <p class="panel-eyebrow">Unit 02 · Computational Work 2</p>
+                <h1>Direct Methods and Cholesky Factorization</h1>
+                <p class="panel-lead">
+                    Direct factorization of symmetric positive-definite linear systems and numerical investigation of 1D
+                    steady-state heat conduction, including the identification and resolution of a discretization-PDE
+                    consistency discrepancy.
+                </p>
+            </header>
+
+            <section class="content-section">
+                <h2 id="u2-problem1" data-short-title="Problem 1: Cholesky">Problem 1 — Cholesky Factorization</h2>
+                <p>
+                    Every symmetric positive-definite (SPD) matrix <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>A</mi>
+                        <mo>∈</mo>
+                        <msup>
+                            <mi>ℝ</mi>
+                            <mrow>
+                                <mi>n</mi>
+                                <mo>×</mo>
+                                <mi>n</mi>
+                            </mrow>
+                        </msup>
+                    </math> (<math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>A</mi>
+                        <mo>=</mo>
+                        <msup>
+                            <mi>A</mi>
+                            <mi>T</mi>
+                        </msup>
+                    </math>, <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <msup>
+                            <mi>x</mi>
+                            <mi>T</mi>
+                        </msup>
+                        <mi>A</mi>
+                        <mi>x</mi>
+                        <mo>&gt;</mo>
+                        <mn>0</mn>
+                    </math> for <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>x</mi>
+                        <mo>≠</mo>
+                        <mn>0</mn>
+                    </math>) admits a unique factorization into a lower triangular matrix <math
+                        xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>L</mi>
+                    </math> with strictly positive diagonal entries:
+                </p>
+                <div class="math-block">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                        <mi>A</mi>
+                        <mo>=</mo>
+                        <mi>L</mi>
+                        <msup>
+                            <mi>L</mi>
+                            <mi>T</mi>
+                        </msup>
+                        <mo>,</mo>
+                        <mspace width="1.5em" />
+                        <msub>
+                            <mi>l</mi>
+                            <mrow>
+                                <mi>j</mi>
+                                <mi>j</mi>
+                            </mrow>
+                        </msub>
+                        <mo>=</mo>
+                        <msqrt>
+                            <msub>
+                                <mi>a</mi>
+                                <mrow>
+                                    <mi>j</mi>
+                                    <mi>j</mi>
+                                </mrow>
+                            </msub>
+                            <mo>−</mo>
+                            <munderover>
+                                <mo>∑</mo>
+                                <mrow>
+                                    <mi>k</mi>
+                                    <mo>=</mo>
+                                    <mn>1</mn>
+                                </mrow>
+                                <mrow>
+                                    <mi>j</mi>
+                                    <mo>−</mo>
+                                    <mn>1</mn>
+                                </mrow>
+                            </munderover>
+                            <msubsup>
+                                <mi>l</mi>
+                                <mrow>
+                                    <mi>j</mi>
+                                    <mi>k</mi>
+                                </mrow>
+                                <mn>2</mn>
+                            </msubsup>
+                        </msqrt>
+                        <mo>,</mo>
+                        <mspace width="1.2em" />
+                        <msub>
+                            <mi>l</mi>
+                            <mrow>
+                                <mi>i</mi>
+                                <mi>j</mi>
+                            </mrow>
+                        </msub>
+                        <mo>=</mo>
+                        <mfrac>
+                            <mrow>
+                                <msub>
+                                    <mi>a</mi>
+                                    <mrow>
+                                        <mi>i</mi>
+                                        <mi>j</mi>
+                                    </mrow>
+                                </msub>
+                                <mo>−</mo>
+                                <munderover>
+                                    <mo>∑</mo>
+                                    <mrow>
+                                        <mi>k</mi>
+                                        <mo>=</mo>
+                                        <mn>1</mn>
+                                    </mrow>
+                                    <mrow>
+                                        <mi>j</mi>
+                                        <mo>−</mo>
+                                        <mn>1</mn>
+                                    </mrow>
+                                </munderover>
+                                <msub>
+                                    <mi>l</mi>
+                                    <mrow>
+                                        <mi>i</mi>
+                                        <mi>k</mi>
+                                    </mrow>
+                                </msub>
+                                <msub>
+                                    <mi>l</mi>
+                                    <mrow>
+                                        <mi>j</mi>
+                                        <mi>k</mi>
+                                    </mrow>
+                                </msub>
+                            </mrow>
+                            <msub>
+                                <mi>l</mi>
+                                <mrow>
+                                    <mi>j</mi>
+                                    <mi>j</mi>
+                                </mrow>
+                            </msub>
+                        </mfrac>
+                        <mspace width="0.6em" />
+                        <mo>(</mo>
+                        <mi>i</mi>
+                        <mo>&gt;</mo>
+                        <mi>j</mi>
+                        <mo>)</mo>
+                    </math>
+                    <span class="eq-number">(2.1)</span>
+                </div>
+                <p>
+                    The manual implementation verifies symmetry, positive definiteness, reconstruction error <math
+                        xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mo>‖</mo>
+                        <mi>A</mi>
+                        <mo>−</mo>
+                        <mi>L</mi>
+                        <msup>
+                            <mi>L</mi>
+                            <mi>T</mi>
+                        </msup>
+                        <mo>‖</mo>
+                    </math>, linear system residuals, and spectral conditioning (<math
+                        xmlns="http://www.w3.org/1998/Math/MathML">
+                        <msub>
+                            <mi>κ</mi>
+                            <mn>2</mn>
+                        </msub>
+                        <mo>(</mo>
+                        <mi>A</mi>
+                        <mo>)</mo>
+                        <mo>≈</mo>
+                        <mn>38.34</mn>
+                    </math> — to be cross-verified against <code>results/tc2_results.json</code>).
+                </p>
+                <div class="pending-data">
+                    <strong>[INSERIR DADOS VERIFICADOS — UNIDADE 2, PROB. 1]:</strong> Inserir os valores exatos de
+                    <code>tc2_results.json</code> (normas de reconstrução, resíduo relativo e confirmação de κ₂(A)).
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u2-problem2" data-short-title="Problem 2: Heat Conduction">Problem 2 — Steady-State Heat
+                    Conduction &amp; Formulation Audit</h2>
+                <p>
+                    The second problem discretizes a 1D steady-state heat conduction boundary-value problem using
+                    centered finite differences, generating a symmetric positive-definite tridiagonal system solved via
+                    Cholesky factorization.
+                </p>
+                <div class="callout callout--warning">
+                    <p class="callout-title">Key Computational Finding — Discretization Consistency</p>
+                    <p>
+                        Auditing the prescribed finite-difference linear system against the stated continuous PDE
+                        revealed a structural inconsistency between the discrete right-hand side / boundary formulation
+                        and the continuous differential model. Reformulating the finite-difference scheme consistently
+                        recovers the analytical quadratic temperature profile at all grid nodes to machine precision.
+                    </p>
+                </div>
+                <div class="pending-data">
+                    <strong>[INSERIR DADOS VERIFICADOS — UNIDADE 2, PROB. 2]:</strong> Inserir a EDP exata, condições de
+                    contorno, a discrepância documentada em <code>results/problem2_audit.json</code> e a tabela
+                    comparativa de erros de <code>results/problem2_comparison.json</code>.
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u2-figures" data-short-title="Figures">Visualizations</h2>
+                <div class="figure-grid">
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_02/problem1_matrix_cholesky.png"
+                            alt="Matrix A and Cholesky lower-triangular factor L" loading="lazy">
+                        <figcaption><strong>Figure 2.1:</strong> Matrix structure and Cholesky factorization <math
+                                xmlns="http://www.w3.org/1998/Math/MathML">
+                                <mi>A</mi>
+                                <mo>=</mo>
+                                <mi>L</mi>
+                                <msup>
+                                    <mi>L</mi>
+                                    <mi>T</mi>
+                                </msup>
+                            </math> for Problem 1.</figcaption>
+                    </figure>
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_02/problem2_physical_configuration.png"
+                            alt="Physical configuration of steady-state heat conduction domain" loading="lazy">
+                        <figcaption><strong>Figure 2.2:</strong> Physical configuration and boundary setup of the
+                            steady-state heat conduction domain.</figcaption>
+                    </figure>
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_02/temperature_solution.png"
+                            alt="Numerical temperature distribution solved via Cholesky" loading="lazy">
+                        <figcaption><strong>Figure 2.3:</strong> Computed steady-state temperature profile along the
+                            discretized domain.</figcaption>
+                    </figure>
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_02/temperature_comparison.png"
+                            alt="Comparison between prescribed, corrected, and analytical temperature solutions"
+                            loading="lazy">
+                        <figcaption><strong>Figure 2.4:</strong> Comparison between the prescribed discrete scheme, the
+                            corrected formulation, and the analytical quadratic solution.</figcaption>
+                    </figure>
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_02/problem2_convergence.png"
+                            alt="Grid refinement convergence behavior" loading="lazy">
+                        <figcaption><strong>Figure 2.5:</strong> Grid refinement and convergence behavior of the
+                            finite-difference discretization.</figcaption>
+                    </figure>
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_02/temperature_error_comparison.png"
+                            alt="Pointwise error comparison showing machine-precision agreement after correction"
+                            loading="lazy">
+                        <figcaption><strong>Figure 2.6:</strong> Error comparison demonstrating recovery of the
+                            analytical quadratic solution to machine precision under the corrected formulation.
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u2-code" data-short-title="Implementation">Implementation</h2>
+                <details class="code-disclosure">
+                    <summary>
+                        <span>Manual Cholesky Factorization &amp; Heat Conduction Solver</span>
+                        <span
+                            class="code-file-meta">experiments/unit_02_direct_methods/Computational_Work_2_Cholesky/solve.py</span>
+                    </summary>
+                    <div class="code-body">
+                        <div class="code-toolbar">
+                            <a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_02_direct_methods/Computational_Work_2_Cholesky/solve.py"
+                                target="_blank" rel="noopener noreferrer">Open solve.py on GitHub ↗</a>
+                            <div class="code-actions">
+                                <button class="btn-subtle" type="button" data-copy-code>Copy</button>
+                                <button class="btn-subtle" type="button" data-expand-target="#u2-code-block"
+                                    data-expand-title="Unit 2 — solve.py">Expand</button>
+                            </div>
+                        </div>
+                        <pre class="code-block"
+                            id="u2-code-block"><code class="language-python"># [INSERIR TRECHO EXATO DE solve.py e correction.py]</code></pre>
+                    </div>
+                </details>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u2-resources" data-short-title="Resources">Resources</h2>
+                <ul class="resource-list">
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_02_direct_methods/Computational_Work_2_Cholesky/CW2_00318375_EdersonPassosSilva.pdf"
+                            target="_blank" rel="noopener noreferrer">Computational Work 2 Report
+                            (CW2_00318375_EdersonPassosSilva.pdf)</a><span class="resource-tag">PDF Report</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/tree/main/experiments/unit_02_direct_methods/Computational_Work_2_Cholesky"
+                            target="_blank" rel="noopener noreferrer">LaTeX Sources, Scripts &amp; JSON Results</a><span
+                            class="resource-tag">Directory</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_02_direct_methods/Computational_Work_2_Cholesky/solve.py"
+                            target="_blank" rel="noopener noreferrer">Solver Implementation (solve.py)</a><span
+                            class="resource-tag">Python</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_02_direct_methods/Computational_Work_2_Cholesky/correction.py"
+                            target="_blank" rel="noopener noreferrer">Corrected Formulation Script
+                            (correction.py)</a><span class="resource-tag">Python</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_02_direct_methods/Computational_Work_2_Cholesky/audit.py"
+                            target="_blank" rel="noopener noreferrer">Consistency Audit Script (audit.py)</a><span
+                            class="resource-tag">Python</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_02_direct_methods/Computational_Work_2_Cholesky/notebooks/TC2_computational_results.ipynb"
+                            target="_blank" rel="noopener noreferrer">Computational Results Notebook</a><span
+                            class="resource-tag">Notebook</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_02_direct_methods/Computational_Work_2_Cholesky/notebooks/TC2_problem2_correction.ipynb"
+                            target="_blank" rel="noopener noreferrer">Problem 2 Correction Notebook</a><span
+                            class="resource-tag">Notebook</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_02_direct_methods/course_material/TC2.pdf"
+                            target="_blank" rel="noopener noreferrer">Course Assignment (TC2.pdf)</a><span
+                            class="resource-tag">Assignment</span></li>
+                </ul>
+            </section>
+        </article>
+
+        <!-- =================================================================== -->
+        <!-- TAB 4: UNIT 3 — ORTHOGONALIZATION AND LEAST SQUARES                 -->
+        <!-- =================================================================== -->
+        <article id="unit-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-unit-3" hidden>
+            <header class="panel-header">
+                <p class="panel-eyebrow">Unit 03 · Computational Work 3</p>
+                <h1>Orthogonalization and Least Squares</h1>
+                <p class="panel-lead">
+                    Orthogonal QR factorization applied to an overdetermined linear system and quadratic polynomial
+                    regression, avoiding explicit formation of the normal equations and preserving numerical stability.
+                </p>
+            </header>
+
+            <section class="content-section">
+                <h2 id="u3-theory" data-short-title="QR & Conditioning">Why QR Over Normal Equations</h2>
+                <p>
+                    Given a full-column-rank overdetermined system <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>A</mi>
+                        <mi>x</mi>
+                        <mo>≈</mo>
+                        <mi>b</mi>
+                    </math> (<math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>m</mi>
+                        <mo>&gt;</mo>
+                        <mi>n</mi>
+                    </math>), minimizing <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <msubsup>
+                            <mrow>
+                                <mo>‖</mo>
+                                <mi>A</mi>
+                                <mi>x</mi>
+                                <mo>−</mo>
+                                <mi>b</mi>
+                                <mo>‖</mo>
+                            </mrow>
+                            <mn>2</mn>
+                            <mn>2</mn>
+                        </msubsup>
+                    </math> via normal equations <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <msup>
+                            <mi>A</mi>
+                            <mi>T</mi>
+                        </msup>
+                        <mi>A</mi>
+                        <mi>x</mi>
+                        <mo>=</mo>
+                        <msup>
+                            <mi>A</mi>
+                            <mi>T</mi>
+                        </msup>
+                        <mi>b</mi>
+                    </math> squares the condition number: <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <msub>
+                            <mi>κ</mi>
+                            <mn>2</mn>
+                        </msub>
+                        <mo>(</mo>
+                        <msup>
+                            <mi>A</mi>
+                            <mi>T</mi>
+                        </msup>
+                        <mi>A</mi>
+                        <mo>)</mo>
+                        <mo>=</mo>
+                        <msub>
+                            <mi>κ</mi>
+                            <mn>2</mn>
+                        </msub>
+                        <msup>
+                            <mrow>
+                                <mo>(</mo>
+                                <mi>A</mi>
+                                <mo>)</mo>
+                            </mrow>
+                            <mn>2</mn>
+                        </msup>
+                    </math>. Factoring <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>A</mi>
+                        <mo>=</mo>
+                        <mi>Q</mi>
+                        <mi>R</mi>
+                    </math> with orthogonal <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>Q</mi>
+                    </math> preserves Euclidean norms:
+                </p>
+                <div class="math-block">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                        <msubsup>
+                            <mrow>
+                                <mo>‖</mo>
+                                <mi>A</mi>
+                                <mi>x</mi>
+                                <mo>−</mo>
+                                <mi>b</mi>
+                                <mo>‖</mo>
+                            </mrow>
+                            <mn>2</mn>
+                            <mn>2</mn>
+                        </msubsup>
+                        <mo>=</mo>
+                        <msubsup>
+                            <mrow>
+                                <mo>‖</mo>
+                                <msup>
+                                    <mi>Q</mi>
+                                    <mi>T</mi>
+                                </msup>
+                                <mo>(</mo>
+                                <mi>A</mi>
+                                <mi>x</mi>
+                                <mo>−</mo>
+                                <mi>b</mi>
+                                <mo>)</mo>
+                                <mo>‖</mo>
+                            </mrow>
+                            <mn>2</mn>
+                            <mn>2</mn>
+                        </msubsup>
+                        <mo>=</mo>
+                        <msubsup>
+                            <mrow>
+                                <mo>‖</mo>
+                                <msub>
+                                    <mi>R</mi>
+                                    <mn>1</mn>
+                                </msub>
+                                <mi>x</mi>
+                                <mo>−</mo>
+                                <msub>
+                                    <mi>c</mi>
+                                    <mn>1</mn>
+                                </msub>
+                                <mo>‖</mo>
+                            </mrow>
+                            <mn>2</mn>
+                            <mn>2</mn>
+                        </msubsup>
+                        <mo>+</mo>
+                        <msubsup>
+                            <mrow>
+                                <mo>‖</mo>
+                                <msub>
+                                    <mi>c</mi>
+                                    <mn>2</mn>
+                                </msub>
+                                <mo>‖</mo>
+                            </mrow>
+                            <mn>2</mn>
+                            <mn>2</mn>
+                        </msubsup>
+                    </math>
+                    <span class="eq-number">(3.1)</span>
+                </div>
+                <p>
+                    The unique minimizer solves the reduced upper-triangular system <math
+                        xmlns="http://www.w3.org/1998/Math/MathML">
+                        <msub>
+                            <mi>R</mi>
+                            <mn>1</mn>
+                        </msub>
+                        <msup>
+                            <mi>x</mi>
+                            <mo>*</mo>
+                        </msup>
+                        <mo>=</mo>
+                        <msub>
+                            <mi>c</mi>
+                            <mn>1</mn>
+                        </msub>
+                    </math>, while the minimum residual norm equals <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <msub>
+                            <mrow>
+                                <mo>‖</mo>
+                                <msub>
+                                    <mi>c</mi>
+                                    <mn>2</mn>
+                                </msub>
+                                <mo>‖</mo>
+                            </mrow>
+                            <mn>2</mn>
+                        </msub>
+                    </math>.
+                </p>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u3-problem1" data-short-title="Problem 1: 5×4 System">Problem 1 — Overdetermined Linear System
+                    (<math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>A</mi>
+                        <mo>∈</mo>
+                        <msup>
+                            <mi>ℝ</mi>
+                            <mrow>
+                                <mn>5</mn>
+                                <mo>×</mo>
+                                <mn>4</mn>
+                            </mrow>
+                        </msup>
+                    </math>)</h2>
+                <div class="pending-data">
+                    <strong>[INSERIR DADOS VERIFICADOS — UNIDADE 3, PROB. 1]:</strong> Inserir a matriz A, vetor b,
+                    solução x*, posto, erro de ortogonalidade ‖QᵀQ − I‖ e norma do resíduo ‖Ax* − b‖₂ de
+                    <code>Computational_Work_3/sections/04_results_discussion.tex</code>.
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u3-problem2" data-short-title="Problem 2: Quadratic Fit">Problem 2 — Quadratic Polynomial
+                    Fitting</h2>
+                <p>
+                    Constructing the Vandermonde design matrix for degree-2 polynomial regression <math
+                        xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>p</mi>
+                        <mo>(</mo>
+                        <mi>t</mi>
+                        <mo>)</mo>
+                        <mo>=</mo>
+                        <msub>
+                            <mi>c</mi>
+                            <mn>0</mn>
+                        </msub>
+                        <mo>+</mo>
+                        <msub>
+                            <mi>c</mi>
+                            <mn>1</mn>
+                        </msub>
+                        <mi>t</mi>
+                        <mo>+</mo>
+                        <msub>
+                            <mi>c</mi>
+                            <mn>2</mn>
+                        </msub>
+                        <msup>
+                            <mi>t</mi>
+                            <mn>2</mn>
+                        </msup>
+                    </math>, the QR solver recovers the optimal coefficients and mean squared error without squaring the
+                    design matrix conditioning.
+                </p>
+                <div class="pending-data">
+                    <strong>[INSERIR DADOS VERIFICADOS — UNIDADE 3, PROB. 2]:</strong> Inserir os pontos amostrados,
+                    coeficientes ajustados (c₀, c₁, c₂) e o erro quadrático médio (MSE) de
+                    <code>Computational_Work_3/sections/04_results_discussion.tex</code> e
+                    <code>solve_problem2.py</code>.
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u3-code" data-short-title="Implementation">Implementation</h2>
+                <details class="code-disclosure">
+                    <summary>
+                        <span>QR Factorization &amp; Least-Squares Solvers</span>
+                        <span
+                            class="code-file-meta">experiments/unit_03_orthogonalization/Computational_Work_3/solve_problem1.py</span>
+                    </summary>
+                    <div class="code-body">
+                        <div class="code-toolbar">
+                            <a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_03_orthogonalization/Computational_Work_3/solve_problem1.py"
+                                target="_blank" rel="noopener noreferrer">Open solve_problem1.py on GitHub ↗</a>
+                            <div class="code-actions">
+                                <button class="btn-subtle" type="button" data-copy-code>Copy</button>
+                                <button class="btn-subtle" type="button" data-expand-target="#u3-code-block"
+                                    data-expand-title="Unit 3 — solve_problem1.py">Expand</button>
+                            </div>
+                        </div>
+                        <pre class="code-block"
+                            id="u3-code-block"><code class="language-python"># [INSERIR TRECHO EXATO DE solve_problem1.py e solve_problem2.py]</code></pre>
+                    </div>
+                </details>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u3-resources" data-short-title="Resources">Resources</h2>
+                <ul class="resource-list">
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_03_orthogonalization/Computational_Work_3/main.pdf"
+                            target="_blank" rel="noopener noreferrer">Computational Work 3 Report (main.pdf)</a><span
+                            class="resource-tag">PDF Report</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/tree/main/experiments/unit_03_orthogonalization/Computational_Work_3"
+                            target="_blank" rel="noopener noreferrer">LaTeX Source Files &amp; Bibliography</a><span
+                            class="resource-tag">LaTeX</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_03_orthogonalization/Computational_Work_3/solve_problem1.py"
+                            target="_blank" rel="noopener noreferrer">Problem 1 Script (solve_problem1.py)</a><span
+                            class="resource-tag">Python</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_03_orthogonalization/Computational_Work_3/solve_problem2.py"
+                            target="_blank" rel="noopener noreferrer">Problem 2 Script (solve_problem2.py)</a><span
+                            class="resource-tag">Python</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_03_orthogonalization/Computational_Work_3/run_tests.py"
+                            target="_blank" rel="noopener noreferrer">Automated Test Runner (run_tests.py)</a><span
+                            class="resource-tag">Tests</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_03_orthogonalization/TC3.pdf"
+                            target="_blank" rel="noopener noreferrer">Course Assignment (TC3.pdf)</a><span
+                            class="resource-tag">Assignment</span></li>
+                </ul>
+            </section>
+        </article>
+
+        <!-- =================================================================== -->
+        <!-- TAB 5: UNIT 4 — EIGENVALUE PROBLEMS                                 -->
+        <!-- =================================================================== -->
+        <article id="unit-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-unit-4" hidden>
+            <header class="panel-header">
+                <p class="panel-eyebrow">Unit 04 · Computational Work 4</p>
+                <h1>Eigenvalue Problems</h1>
+                <p class="panel-lead">
+                    Full spectral computation via Hessenberg reduction and QR iterations toward the Real Schur form,
+                    sensitivity analysis of non-normal matrices, and dominant eigenpair estimation via the Power Method.
+                </p>
+            </header>
+
+            <section class="content-section">
+                <h2 id="u4-problem1" data-short-title="Problem 1: Real Schur">Problem 1 — Real Schur Decomposition</h2>
+                <p>
+                    For a real matrix <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>A</mi>
+                        <mo>∈</mo>
+                        <msup>
+                            <mi>ℝ</mi>
+                            <mrow>
+                                <mi>n</mi>
+                                <mo>×</mo>
+                                <mi>n</mi>
+                            </mrow>
+                        </msup>
+                    </math>, orthogonal similarity transformations preserve the spectrum while driving the matrix to
+                    quasi-upper-triangular form <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>A</mi>
+                        <mo>=</mo>
+                        <mi>Q</mi>
+                        <mi>T</mi>
+                        <msup>
+                            <mi>Q</mi>
+                            <mi>T</mi>
+                        </msup>
+                    </math>, where diagonal <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mn>1</mn>
+                        <mo>×</mo>
+                        <mn>1</mn>
+                    </math> blocks expose real eigenvalues and <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mn>2</mn>
+                        <mo>×</mo>
+                        <mn>2</mn>
+                    </math> blocks encode complex conjugate pairs.
+                </p>
+                <ol>
+                    <li><strong>Upper Hessenberg reduction:</strong> orthogonal similarity reduction <math
+                            xmlns="http://www.w3.org/1998/Math/MathML">
+                            <msub>
+                                <mi>H</mi>
+                                <mn>0</mn>
+                            </msub>
+                            <mo>=</mo>
+                            <msubsup>
+                                <mi>Q</mi>
+                                <mn>0</mn>
+                                <mi>T</mi>
+                            </msubsup>
+                            <mi>A</mi>
+                            <msub>
+                                <mi>Q</mi>
+                                <mn>0</mn>
+                            </msub>
+                        </math> lowering each QR step cost from <math xmlns="http://www.w3.org/1998/Math/MathML">
+                            <mi>O</mi>
+                            <mo>(</mo>
+                            <msup>
+                                <mi>n</mi>
+                                <mn>3</mn>
+                            </msup>
+                            <mo>)</mo>
+                        </math> to <math xmlns="http://www.w3.org/1998/Math/MathML">
+                            <mi>O</mi>
+                            <mo>(</mo>
+                            <msup>
+                                <mi>n</mi>
+                                <mn>2</mn>
+                            </msup>
+                            <mo>)</mo>
+                        </math>.</li>
+                    <li><strong>QR iterations with Givens rotations:</strong> sequential annihilation of subdiagonal
+                        entries <math xmlns="http://www.w3.org/1998/Math/MathML">
+                            <msub>
+                                <mi>H</mi>
+                                <mi>k</mi>
+                            </msub>
+                            <mo>=</mo>
+                            <msub>
+                                <mi>Q</mi>
+                                <mi>k</mi>
+                            </msub>
+                            <msub>
+                                <mi>R</mi>
+                                <mi>k</mi>
+                            </msub>
+                            <mo>→</mo>
+                            <msub>
+                                <mi>H</mi>
+                                <mrow>
+                                    <mi>k</mi>
+                                    <mo>+</mo>
+                                    <mn>1</mn>
+                                </mrow>
+                            </msub>
+                            <mo>=</mo>
+                            <msub>
+                                <mi>R</mi>
+                                <mi>k</mi>
+                            </msub>
+                            <msub>
+                                <mi>Q</mi>
+                                <mi>k</mi>
+                            </msub>
+                        </math>.</li>
+                    <li><strong>Deflation and eigenvalue extraction:</strong> decoupling subproblems once subdiagonal
+                        elements satisfy numerical convergence tolerances.</li>
+                    <li><strong>Non-normality &amp; sensitivity analysis:</strong> assessing departure from normality
+                        (<math xmlns="http://www.w3.org/1998/Math/MathML">
+                            <msup>
+                                <mi>A</mi>
+                                <mi>T</mi>
+                            </msup>
+                            <mi>A</mi>
+                            <mo>≠</mo>
+                            <mi>A</mi>
+                            <msup>
+                                <mi>A</mi>
+                                <mi>T</mi>
+                            </msup>
+                        </math>) and eigenvalue condition numbers.</li>
+                </ol>
+                <p>
+                    The QR algorithm converged in <strong>68 iterations</strong> (to be cross-verified with the exact
+                    eigenvalue list and orthogonality/similarity residuals from
+                    <code>TC4_relatorio_validacao.md</code>).
+                </p>
+                <div class="pending-data">
+                    <strong>[INSERIR DADOS VERIFICADOS — UNIDADE 4, PROB. 1]:</strong> Inserir os autovalores obtidos,
+                    normas de verificação (‖QᵀQ − I‖, ‖A − QTQᵀ‖) e métricas de não-normalidade de
+                    <code>TC4_relatorio_validacao.md</code> e <code>sections/04_results_discussion.tex</code>.
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u4-problem2" data-short-title="Problem 2: Power Method">Problem 2 — Power Method &amp; Rayleigh
+                    Quotient</h2>
+                <p>
+                    Starting from a normalized vector <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <msup>
+                            <mi>q</mi>
+                            <mrow>
+                                <mo>(</mo>
+                                <mn>0</mn>
+                                <mo>)</mo>
+                            </mrow>
+                        </msup>
+                    </math>, the Power Method iteratively amplifies the component aligned with the dominant eigenvalue
+                    <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <msub>
+                            <mi>λ</mi>
+                            <mi>dom</mi>
+                        </msub>
+                    </math>:
+                </p>
+                <div class="math-block">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                        <msup>
+                            <mi>z</mi>
+                            <mrow>
+                                <mo>(</mo>
+                                <mi>k</mi>
+                                <mo>)</mo>
+                            </mrow>
+                        </msup>
+                        <mo>=</mo>
+                        <mi>A</mi>
+                        <msup>
+                            <mi>q</mi>
+                            <mrow>
+                                <mo>(</mo>
+                                <mi>k</mi>
+                                <mo>−</mo>
+                                <mn>1</mn>
+                                <mo>)</mo>
+                            </mrow>
+                        </msup>
+                        <mo>,</mo>
+                        <mspace width="1.2em" />
+                        <msup>
+                            <mi>q</mi>
+                            <mrow>
+                                <mo>(</mo>
+                                <mi>k</mi>
+                                <mo>)</mo>
+                            </mrow>
+                        </msup>
+                        <mo>=</mo>
+                        <mfrac>
+                            <msup>
+                                <mi>z</mi>
+                                <mrow>
+                                    <mo>(</mo>
+                                    <mi>k</mi>
+                                    <mo>)</mo>
+                                </mrow>
+                            </msup>
+                            <msub>
+                                <mrow>
+                                    <mo>‖</mo>
+                                    <msup>
+                                        <mi>z</mi>
+                                        <mrow>
+                                            <mo>(</mo>
+                                            <mi>k</mi>
+                                            <mo>)</mo>
+                                        </mrow>
+                                    </msup>
+                                    <mo>‖</mo>
+                                </mrow>
+                                <mn>2</mn>
+                            </msub>
+                        </mfrac>
+                        <mo>,</mo>
+                        <mspace width="1.2em" />
+                        <msup>
+                            <mi>μ</mi>
+                            <mrow>
+                                <mo>(</mo>
+                                <mi>k</mi>
+                                <mo>)</mo>
+                            </mrow>
+                        </msup>
+                        <mo>=</mo>
+                        <msup>
+                            <mrow>
+                                <mo>(</mo>
+                                <msup>
+                                    <mi>q</mi>
+                                    <mrow>
+                                        <mo>(</mo>
+                                        <mi>k</mi>
+                                        <mo>)</mo>
+                                    </mrow>
+                                </msup>
+                                <mo>)</mo>
+                            </mrow>
+                            <mi>T</mi>
+                        </msup>
+                        <mi>A</mi>
+                        <msup>
+                            <mi>q</mi>
+                            <mrow>
+                                <mo>(</mo>
+                                <mi>k</mi>
+                                <mo>)</mo>
+                            </mrow>
+                        </msup>
+                    </math>
+                    <span class="eq-number">(4.1)</span>
+                </div>
+                <p>
+                    For tolerance <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <msup>
+                            <mn>10</mn>
+                            <mrow>
+                                <mo>−</mo>
+                                <mn>8</mn>
+                            </mrow>
+                        </msup>
+                    </math>, convergence occurred in <strong>818 iterations</strong>, yielding <math
+                        xmlns="http://www.w3.org/1998/Math/MathML">
+                        <msub>
+                            <mi>λ</mi>
+                            <mi>dom</mi>
+                        </msub>
+                        <mo>≈</mo>
+                        <mn>17.6085936704</mn>
+                    </math> (reflecting slow linear convergence governed by the dominance ratio <math
+                        xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mo>|</mo>
+                        <msub>
+                            <mi>λ</mi>
+                            <mn>2</mn>
+                        </msub>
+                        <mo>/</mo>
+                        <msub>
+                            <mi>λ</mi>
+                            <mn>1</mn>
+                        </msub>
+                        <mo>|</mo>
+                    </math>; confirm against <code>iteracoes_metodo_potencia.csv</code> and <code>main.pdf</code>).
+                </p>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u4-figures" data-short-title="Figures">Visualizations</h2>
+                <div class="figure-grid">
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_04/matrizes_schur.png"
+                            alt="Real Schur decomposition matrix structure" loading="lazy">
+                        <figcaption><strong>Figure 4.1:</strong> Matrix sparsity and quasi-triangular block structure
+                            resulting from the Real Schur decomposition.</figcaption>
+                    </figure>
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_04/convergencia_autovalor.png"
+                            alt="Power Method dominant eigenvalue convergence trajectory" loading="lazy">
+                        <figcaption><strong>Figure 4.2:</strong> Evolution of the Rayleigh quotient estimate along Power
+                            Method iterations.</figcaption>
+                    </figure>
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_04/erro_relativo.png"
+                            alt="Relative error decay in the Power Method" loading="lazy">
+                        <figcaption><strong>Figure 4.3:</strong> Relative error decay in logarithmic scale illustrating
+                            the asymptotic convergence rate <math xmlns="http://www.w3.org/1998/Math/MathML">
+                                <mo>|</mo>
+                                <msub>
+                                    <mi>λ</mi>
+                                    <mn>2</mn>
+                                </msub>
+                                <mo>/</mo>
+                                <msub>
+                                    <mi>λ</mi>
+                                    <mn>1</mn>
+                                </msub>
+                                <msup>
+                                    <mo>|</mo>
+                                    <mi>k</mi>
+                                </msup>
+                            </math>.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u4-code" data-short-title="Implementation">Implementation</h2>
+                <details class="code-disclosure">
+                    <summary>
+                        <span>Hessenberg Reduction, QR/Givens Iterations &amp; Power Method</span>
+                        <span
+                            class="code-file-meta">experiments/unit_04_eigenvalue_problems/Computational_Work_4/scripts/problem_1_2.ipynb</span>
+                    </summary>
+                    <div class="code-body">
+                        <div class="code-toolbar">
+                            <a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_04_eigenvalue_problems/Computational_Work_4/scripts/problem_1_2.ipynb"
+                                target="_blank" rel="noopener noreferrer">Open notebook on GitHub ↗</a>
+                            <div class="code-actions">
+                                <button class="btn-subtle" type="button" data-copy-code>Copy</button>
+                                <button class="btn-subtle" type="button" data-expand-target="#u4-code-block"
+                                    data-expand-title="Unit 4 — problem_1_2.ipynb">Expand</button>
+                            </div>
+                        </div>
+                        <pre class="code-block"
+                            id="u4-code-block"><code class="language-python"># [INSERIR TRECHOS EXATOS DE problem_1_2.ipynb: Hessenberg, QR+Givens e Método da Potência]</code></pre>
+                    </div>
+                </details>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u4-resources" data-short-title="Resources">Resources</h2>
+                <ul class="resource-list">
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_04_eigenvalue_problems/Computational_Work_4/main.pdf"
+                            target="_blank" rel="noopener noreferrer">Computational Work 4 Report (main.pdf)</a><span
+                            class="resource-tag">PDF Report</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_04_eigenvalue_problems/Computational_Work_4/TC4_relatorio_validacao.md"
+                            target="_blank" rel="noopener noreferrer">Validation Report
+                            (TC4_relatorio_validacao.md)</a><span class="resource-tag">Validation</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_04_eigenvalue_problems/Computational_Work_4/scripts/problem_1_2.ipynb"
+                            target="_blank" rel="noopener noreferrer">Computational Notebook
+                            (problem_1_2.ipynb)</a><span class="resource-tag">Notebook</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_04_eigenvalue_problems/Computational_Work_4/scripts/iteracoes_metodo_potencia.csv"
+                            target="_blank" rel="noopener noreferrer">Power Method Iteration Log (CSV)</a><span
+                            class="resource-tag">Data</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_04_eigenvalue_problems/Computational_Work_4/TC4_apresentacao.html"
+                            target="_blank" rel="noopener noreferrer">Unit 4 HTML Presentation Source</a><span
+                            class="resource-tag">Presentation</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/tree/main/experiments/unit_04_eigenvalue_problems/Computational_Work_4/docs"
+                            target="_blank" rel="noopener noreferrer">Assignment &amp; Lecture Notes (TC4, Schur, QR,
+                            Power Method)</a><span class="resource-tag">Course Docs</span></li>
+                </ul>
+            </section>
+        </article>
+
+        <!-- =================================================================== -->
+        <!-- TAB 6: UNIT 5 — ITERATIVE METHODS                                   -->
+        <!-- =================================================================== -->
+        <article id="unit-5" class="tab-panel" role="tabpanel" aria-labelledby="tab-unit-5" hidden>
+            <header class="panel-header">
+                <p class="panel-eyebrow">Unit 05 · Computational Work 5 &amp; Complementary Synthesis</p>
+                <h1>Iterative Methods and Krylov Subspaces</h1>
+                <p class="panel-lead">
+                    Matrix-splitting stationary methods (Jacobi, Gauss–Seidel, and Successive Over-Relaxation), rigorous
+                    spectral radius convergence diagnostics, and a complementary theoretical study of Krylov subspaces,
+                    Gradient, and Conjugate Gradient methods.
+                </p>
+            </header>
+
+            <section class="content-section">
+                <h2 id="u5-problem1" data-short-title="Problem 1: Jacobi & GS">Problem 1 — Jacobi and Gauss–Seidel
+                    Methods</h2>
+                <p>
+                    Decomposing <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>A</mi>
+                        <mo>=</mo>
+                        <mi>D</mi>
+                        <mo>−</mo>
+                        <mi>E</mi>
+                        <mo>−</mo>
+                        <mi>F</mi>
+                    </math> (diagonal, strictly lower, and strictly upper parts), stationary iterations take the form
+                    <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <msup>
+                            <mi>x</mi>
+                            <mrow>
+                                <mo>(</mo>
+                                <mi>k</mi>
+                                <mo>+</mo>
+                                <mn>1</mn>
+                                <mo>)</mo>
+                            </mrow>
+                        </msup>
+                        <mo>=</mo>
+                        <mi>R</mi>
+                        <msup>
+                            <mi>x</mi>
+                            <mrow>
+                                <mo>(</mo>
+                                <mi>k</mi>
+                                <mo>)</mo>
+                            </mrow>
+                        </msup>
+                        <mo>+</mo>
+                        <mi>c</mi>
+                    </math>, converging for every initial guess if and only if the spectral radius satisfies <math
+                        xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>ρ</mi>
+                        <mo>(</mo>
+                        <mi>R</mi>
+                        <mo>)</mo>
+                        <mo>&lt;</mo>
+                        <mn>1</mn>
+                    </math>:
+                </p>
+                <div class="math-block">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                        <msub>
+                            <mi>R</mi>
+                            <mi>J</mi>
+                        </msub>
+                        <mo>=</mo>
+                        <msup>
+                            <mi>D</mi>
+                            <mrow>
+                                <mo>−</mo>
+                                <mn>1</mn>
+                            </mrow>
+                        </msup>
+                        <mo>(</mo>
+                        <mi>E</mi>
+                        <mo>+</mo>
+                        <mi>F</mi>
+                        <mo>)</mo>
+                        <mo>,</mo>
+                        <mspace width="1.5em" />
+                        <msub>
+                            <mi>R</mi>
+                            <mrow>
+                                <mi>G</mi>
+                                <mi>S</mi>
+                            </mrow>
+                        </msub>
+                        <mo>=</mo>
+                        <msup>
+                            <mrow>
+                                <mo>(</mo>
+                                <mi>D</mi>
+                                <mo>−</mo>
+                                <mi>E</mi>
+                                <mo>)</mo>
+                            </mrow>
+                            <mrow>
+                                <mo>−</mo>
+                                <mn>1</mn>
+                            </mrow>
+                        </msup>
+                        <mi>F</mi>
+                    </math>
+                    <span class="eq-number">(5.1)</span>
+                </div>
+
+                <div class="callout">
+                    <p class="callout-title">Methodological Precision — Stopping Criterion vs. True Error</p>
+                    <p>
+                        The practical stopping criterion monitors successive iterate differences and/or residual norms
+                        <math xmlns="http://www.w3.org/1998/Math/MathML">
+                            <msub>
+                                <mrow>
+                                    <mo>‖</mo>
+                                    <msup>
+                                        <mi>r</mi>
+                                        <mrow>
+                                            <mo>(</mo>
+                                            <mi>k</mi>
+                                            <mo>)</mo>
+                                        </mrow>
+                                    </msup>
+                                    <mo>‖</mo>
+                                </mrow>
+                                <mn>2</mn>
+                            </msub>
+                            <mo>=</mo>
+                            <msub>
+                                <mrow>
+                                    <mo>‖</mo>
+                                    <mi>b</mi>
+                                    <mo>−</mo>
+                                    <mi>A</mi>
+                                    <msup>
+                                        <mi>x</mi>
+                                        <mrow>
+                                            <mo>(</mo>
+                                            <mi>k</mi>
+                                            <mo>)</mo>
+                                        </mrow>
+                                    </msup>
+                                    <mo>‖</mo>
+                                </mrow>
+                                <mn>2</mn>
+                            </msub>
+                        </math>; it does <em>not</em> constitute a direct measurement of the exact error <math
+                            xmlns="http://www.w3.org/1998/Math/MathML">
+                            <msup>
+                                <mi>e</mi>
+                                <mrow>
+                                    <mo>(</mo>
+                                    <mi>k</mi>
+                                    <mo>)</mo>
+                                </mrow>
+                            </msup>
+                            <mo>=</mo>
+                            <msup>
+                                <mi>x</mi>
+                                <mo>*</mo>
+                            </msup>
+                            <mo>−</mo>
+                            <msup>
+                                <mi>x</mi>
+                                <mrow>
+                                    <mo>(</mo>
+                                    <mi>k</mi>
+                                    <mo>)</mo>
+                                </mrow>
+                            </msup>
+                        </math>, which is assessed separately against a high-precision direct numerical reference
+                        solution.
+                    </p>
+                </div>
+
+                <div class="table-wrapper" id="u5-table-1">
+                    <div class="table-toolbar">
+                        <p class="table-caption"><strong>Table 5.1:</strong> Spectral radii (computed via QR eigenvalue
+                            algorithm) and convergence comparison for Jacobi and Gauss–Seidel.</p>
+                        <button class="btn-subtle" type="button" data-expand-target="#u5-table-1"
+                            data-expand-title="Table 5.1 — Jacobi vs Gauss–Seidel">Expand</button>
+                    </div>
+                    <table class="booktabs">
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th class="num">Spectral Radius ρ(R)</th>
+                                <th class="num">Iterations</th>
+                                <th class="num">Final Residual</th>
+                                <th class="num">Error vs. Reference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Jacobi</td>
+                                <td class="num">0.41289371</td>
+                                <td class="num">[valor real]</td>
+                                <td class="num">[valor real]</td>
+                                <td class="num">[valor real]</td>
+                            </tr>
+                            <tr>
+                                <td>Gauss–Seidel</td>
+                                <td class="num">0.20196143</td>
+                                <td class="num">[valor real]</td>
+                                <td class="num">[valor real]</td>
+                                <td class="num">[valor real]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u5-problem2" data-short-title="Problem 2: SOR">Problem 2 — Successive Over-Relaxation (SOR)</h2>
+                <p>
+                    The SOR iteration introduces a relaxation factor <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>ω</mi>
+                        <mo>∈</mo>
+                        <mo>{</mo>
+                        <mn>0.2</mn>
+                        <mo>,</mo>
+                        <mn>0.4</mn>
+                        <mo>,</mo>
+                        <mn>0.6</mn>
+                        <mo>,</mo>
+                        <mn>1.0</mn>
+                        <mo>,</mo>
+                        <mn>1.2</mn>
+                        <mo>,</mo>
+                        <mn>1.4</mn>
+                        <mo>,</mo>
+                        <mn>1.6</mn>
+                        <mo>,</mo>
+                        <mn>1.8</mn>
+                        <mo>}</mo>
+                    </math> with iteration matrix <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <msub>
+                            <mi>R</mi>
+                            <mi>ω</mi>
+                        </msub>
+                        <mo>=</mo>
+                        <msup>
+                            <mrow>
+                                <mo>(</mo>
+                                <mi>D</mi>
+                                <mo>−</mo>
+                                <mi>ω</mi>
+                                <mi>E</mi>
+                                <mo>)</mo>
+                            </mrow>
+                            <mrow>
+                                <mo>−</mo>
+                                <mn>1</mn>
+                            </mrow>
+                        </msup>
+                        <mo>[</mo>
+                        <mo>(</mo>
+                        <mn>1</mn>
+                        <mo>−</mo>
+                        <mi>ω</mi>
+                        <mo>)</mo>
+                        <mi>D</mi>
+                        <mo>+</mo>
+                        <mi>ω</mi>
+                        <mi>F</mi>
+                        <mo>]</mo>
+                    </math>:
+                </p>
+                <ul>
+                    <li>The first six values (<math xmlns="http://www.w3.org/1998/Math/MathML">
+                            <mi>ω</mi>
+                            <mo>≤</mo>
+                            <mn>1.4</mn>
+                        </math>) satisfied <math xmlns="http://www.w3.org/1998/Math/MathML">
+                            <mi>ρ</mi>
+                            <mo>(</mo>
+                            <msub>
+                                <mi>R</mi>
+                                <mi>ω</mi>
+                            </msub>
+                            <mo>)</mo>
+                            <mo>&lt;</mo>
+                            <mn>1</mn>
+                        </math> and converged.</li>
+                    <li>The case <math xmlns="http://www.w3.org/1998/Math/MathML">
+                            <mi>ω</mi>
+                            <mo>=</mo>
+                            <mn>1.0</mn>
+                        </math> exactly reproduced the Gauss–Seidel trajectory and spectral radius.</li>
+                    <li>For <math xmlns="http://www.w3.org/1998/Math/MathML">
+                            <mi>ω</mi>
+                            <mo>=</mo>
+                            <mn>1.6</mn>
+                        </math> and <math xmlns="http://www.w3.org/1998/Math/MathML">
+                            <mi>ω</mi>
+                            <mo>=</mo>
+                            <mn>1.8</mn>
+                        </math>, the spectral radius exceeded unity (<math xmlns="http://www.w3.org/1998/Math/MathML">
+                            <mi>ρ</mi>
+                            <mo>(</mo>
+                            <msub>
+                                <mi>R</mi>
+                                <mi>ω</mi>
+                            </msub>
+                            <mo>)</mo>
+                            <mo>&gt;</mo>
+                            <mn>1</mn>
+                        </math>), causing exponential divergence.</li>
+                </ul>
+
+                <div class="pending-data">
+                    <strong>[INSERIR DADOS VERIFICADOS — UNIDADE 5, TABELA SOR]:</strong> Completar as iterações exatas
+                    e raios espectrais ρ(R_ω) para todos os 8 valores de ω a partir de
+                    <code>report/04_results_discussion.tex</code> ou <code>presentation/index.html</code>.
+                </div>
+
+                <div class="figure-grid">
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_05/convergencia_erro_jacobi_gs.svg"
+                            alt="Error convergence trajectories for Jacobi and Gauss-Seidel" loading="lazy">
+                        <figcaption><strong>Figure 5.1:</strong> Error convergence comparison between Jacobi and
+                            Gauss–Seidel relative to the direct reference solution.</figcaption>
+                    </figure>
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_05/evolucao_residuo_jacobi_gs.svg"
+                            alt="Residual norm decay for Jacobi and Gauss-Seidel" loading="lazy">
+                        <figcaption><strong>Figure 5.2:</strong> Residual norm evolution across iterations for Jacobi
+                            and Gauss–Seidel.</figcaption>
+                    </figure>
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_05/divergencia_sor_omega_1_6.svg"
+                            alt="SOR divergence for omega equals 1.6" loading="lazy">
+                        <figcaption><strong>Figure 5.3:</strong> Divergent trajectory of SOR for <math
+                                xmlns="http://www.w3.org/1998/Math/MathML">
+                                <mi>ω</mi>
+                                <mo>=</mo>
+                                <mn>1.6</mn>
+                            </math> (<math xmlns="http://www.w3.org/1998/Math/MathML">
+                                <mi>ρ</mi>
+                                <mo>(</mo>
+                                <msub>
+                                    <mi>R</mi>
+                                    <mi>ω</mi>
+                                </msub>
+                                <mo>)</mo>
+                                <mo>&gt;</mo>
+                                <mn>1</mn>
+                            </math>).</figcaption>
+                    </figure>
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_05/divergencia_sor_omega_1_8.svg"
+                            alt="SOR divergence for omega equals 1.8" loading="lazy">
+                        <figcaption><strong>Figure 5.4:</strong> Rapid divergence of SOR for <math
+                                xmlns="http://www.w3.org/1998/Math/MathML">
+                                <mi>ω</mi>
+                                <mo>=</mo>
+                                <mn>1.8</mn>
+                            </math> (<math xmlns="http://www.w3.org/1998/Math/MathML">
+                                <mi>ρ</mi>
+                                <mo>(</mo>
+                                <msub>
+                                    <mi>R</mi>
+                                    <mi>ω</mi>
+                                </msub>
+                                <mo>)</mo>
+                                <mo>&gt;</mo>
+                                <mn>1</mn>
+                            </math>).</figcaption>
+                    </figure>
+                    <figure class="sci-figure">
+                        <img src="./assets/images/unit_05/iterative_methods_flow.svg"
+                            alt="Structural flow diagram of iterative linear solvers" loading="lazy">
+                        <figcaption><strong>Figure 5.5:</strong> Architectural flow of stationary iterative solvers and
+                            spectral convergence verification.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u5-krylov" data-short-title="Krylov & CG">Complementary Material — Krylov Subspaces &amp;
+                    Gradient Methods</h2>
+                <p>
+                    Beyond stationary splittings, the complementary technical monograph in <code>report_lista_05/</code>
+                    investigates projection methods over Krylov subspaces:
+                </p>
+                <div class="math-block">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                        <msub>
+                            <mi>𝒦</mi>
+                            <mi>m</mi>
+                        </msub>
+                        <mo>(</mo>
+                        <mi>A</mi>
+                        <mo>,</mo>
+                        <msup>
+                            <mi>r</mi>
+                            <mrow>
+                                <mo>(</mo>
+                                <mn>0</mn>
+                                <mo>)</mo>
+                            </mrow>
+                        </msup>
+                        <mo>)</mo>
+                        <mo>=</mo>
+                        <mo>span</mo>
+                        <mo>{</mo>
+                        <msup>
+                            <mi>r</mi>
+                            <mrow>
+                                <mo>(</mo>
+                                <mn>0</mn>
+                                <mo>)</mo>
+                            </mrow>
+                        </msup>
+                        <mo>,</mo>
+                        <mi>A</mi>
+                        <msup>
+                            <mi>r</mi>
+                            <mrow>
+                                <mo>(</mo>
+                                <mn>0</mn>
+                                <mo>)</mo>
+                            </mrow>
+                        </msup>
+                        <mo>,</mo>
+                        <msup>
+                            <mi>A</mi>
+                            <mn>2</mn>
+                        </msup>
+                        <msup>
+                            <mi>r</mi>
+                            <mrow>
+                                <mo>(</mo>
+                                <mn>0</mn>
+                                <mo>)</mo>
+                            </mrow>
+                        </msup>
+                        <mo>,</mo>
+                        <mo>…</mo>
+                        <mo>,</mo>
+                        <msup>
+                            <mi>A</mi>
+                            <mrow>
+                                <mi>m</mi>
+                                <mo>−</mo>
+                                <mn>1</mn>
+                            </mrow>
+                        </msup>
+                        <msup>
+                            <mi>r</mi>
+                            <mrow>
+                                <mo>(</mo>
+                                <mn>0</mn>
+                                <mo>)</mo>
+                            </mrow>
+                        </msup>
+                        <mo>}</mo>
+                    </math>
+                    <span class="eq-number">(5.2)</span>
+                </div>
+                <ul>
+                    <li><strong>Steepest Descent (Gradient Method):</strong> minimizes the quadratic energy <math
+                            xmlns="http://www.w3.org/1998/Math/MathML">
+                            <mi>ϕ</mi>
+                            <mo>(</mo>
+                            <mi>x</mi>
+                            <mo>)</mo>
+                            <mo>=</mo>
+                            <mfrac>
+                                <mn>1</mn>
+                                <mn>2</mn>
+                            </mfrac>
+                            <msup>
+                                <mi>x</mi>
+                                <mi>T</mi>
+                            </msup>
+                            <mi>A</mi>
+                            <mi>x</mi>
+                            <mo>−</mo>
+                            <msup>
+                                <mi>b</mi>
+                                <mi>T</mi>
+                            </msup>
+                            <mi>x</mi>
+                        </math> for SPD <math xmlns="http://www.w3.org/1998/Math/MathML">
+                            <mi>A</mi>
+                        </math>, suffering zig-zagging when <math xmlns="http://www.w3.org/1998/Math/MathML">
+                            <msub>
+                                <mi>κ</mi>
+                                <mn>2</mn>
+                            </msub>
+                            <mo>(</mo>
+                            <mi>A</mi>
+                            <mo>)</mo>
+                            <mo>≫</mo>
+                            <mn>1</mn>
+                        </math>.</li>
+                    <li><strong>Conjugate Gradient (CG):</strong> builds <math
+                            xmlns="http://www.w3.org/1998/Math/MathML">
+                            <mi>A</mi>
+                        </math>-orthogonal search directions via short three-term recurrences, guaranteeing exact
+                        convergence in at most <math xmlns="http://www.w3.org/1998/Math/MathML">
+                            <mi>n</mi>
+                        </math> steps in exact arithmetic and error reduction bounded by <math
+                            xmlns="http://www.w3.org/1998/Math/MathML">
+                            <mo>(</mo>
+                            <msqrt>
+                                <mi>κ</mi>
+                            </msqrt>
+                            <mo>−</mo>
+                            <mn>1</mn>
+                            <mo>)</mo>
+                            <mo>/</mo>
+                            <mo>(</mo>
+                            <msqrt>
+                                <mi>κ</mi>
+                            </msqrt>
+                            <mo>+</mo>
+                            <mn>1</mn>
+                            <mo>)</mo>
+                        </math>.</li>
+                    <li><strong>Preconditioning:</strong> transforms the system via an easily invertible operator <math
+                            xmlns="http://www.w3.org/1998/Math/MathML">
+                            <mi>M</mi>
+                            <mo>≈</mo>
+                            <mi>A</mi>
+                        </math> to cluster eigenvalues and drastically reduce the effective condition number.</li>
+                </ul>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u5-code" data-short-title="Implementation">Implementation</h2>
+                <details class="code-disclosure">
+                    <summary>
+                        <span>Jacobi, Gauss–Seidel, SOR &amp; Spectral Radius Diagnostics</span>
+                        <span
+                            class="code-file-meta">experiments/unit_05_iterative_methods/scripts/implementation.ipynb</span>
+                    </summary>
+                    <div class="code-body">
+                        <div class="code-toolbar">
+                            <a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_05_iterative_methods/scripts/implementation.ipynb"
+                                target="_blank" rel="noopener noreferrer">Open implementation.ipynb on GitHub ↗</a>
+                            <div class="code-actions">
+                                <button class="btn-subtle" type="button" data-copy-code>Copy</button>
+                                <button class="btn-subtle" type="button" data-expand-target="#u5-code-block"
+                                    data-expand-title="Unit 5 — implementation.ipynb">Expand</button>
+                            </div>
+                        </div>
+                        <pre class="code-block"
+                            id="u5-code-block"><code class="language-python"># [INSERIR TRECHOS EXATOS DE implementation.ipynb / dominance_utils.py]</code></pre>
+                    </div>
+                </details>
+            </section>
+
+            <section class="content-section">
+                <h2 id="u5-resources" data-short-title="Resources">Resources</h2>
+                <ul class="resource-list">
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_05_iterative_methods/scripts/implementation.ipynb"
+                            target="_blank" rel="noopener noreferrer">Main Computational Notebook
+                            (implementation.ipynb)</a><span class="resource-tag">Notebook</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_05_iterative_methods/report/main.pdf"
+                            target="_blank" rel="noopener noreferrer">Computational Work 5 Report
+                            (report/main.pdf)</a><span class="resource-tag">PDF Report</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_05_iterative_methods/report_lista_05/main.pdf"
+                            target="_blank" rel="noopener noreferrer">Krylov &amp; Gradient Methods Summary
+                            (report_lista_05/main.pdf)</a><span class="resource-tag">PDF Monograph</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/tree/main/experiments/unit_05_iterative_methods/report"
+                            target="_blank" rel="noopener noreferrer">LaTeX Sources — TC5 Report</a><span
+                            class="resource-tag">LaTeX</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/tree/main/experiments/unit_05_iterative_methods/report_lista_05"
+                            target="_blank" rel="noopener noreferrer">LaTeX Sources — Krylov/Gradient Summary</a><span
+                            class="resource-tag">LaTeX</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/blob/main/experiments/unit_05_iterative_methods/presentation/index.html"
+                            target="_blank" rel="noopener noreferrer">Original Unit 5 Interactive Presentation
+                            (preserved intact)</a><span class="resource-tag">Presentation</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/tree/main/experiments/unit_05_iterative_methods/docs"
+                            target="_blank" rel="noopener noreferrer">TC5 Assignment &amp; Course Lecture Notes</a><span
+                            class="resource-tag">Course Docs</span></li>
+                </ul>
+            </section>
+        </article>
+
+        <!-- =================================================================== -->
+        <!-- TAB 7: REFERENCES                                                   -->
+        <!-- =================================================================== -->
+        <article id="references" class="tab-panel" role="tabpanel" aria-labelledby="tab-references" hidden>
+            <header class="panel-header">
+                <p class="panel-eyebrow">Verified Academic Bibliography</p>
+                <h1>References</h1>
+                <p class="panel-lead">
+                    Consolidated bibliography spanning the five computational reports and MAP0201 course references,
+                    distinguishing works explicitly cited in the reports from broader course literature.
+                </p>
+            </header>
+
+            <div class="pending-data">
+                <strong>[VERIFICAR CONTRA OS ARQUIVOS references.bib]:</strong> Conferir edições, anos, DOIs e URLs
+                oficiais das editoras a partir dos 6 arquivos <code>references.bib</code> do repositório antes de
+                publicar os links externos.
+            </div>
+
+            <section class="content-section">
+                <h2 id="ref-nla" data-short-title="Numerical Linear Algebra">1. Books on Numerical Linear Algebra</h2>
+                <ul class="bib-list">
+                    <li class="bib-entry">Golub, G. H., &amp; Van Loan, C. F. <em>Matrix Computations</em> (4th ed.).
+                        Johns Hopkins University Press, 2013. <span class="bib-badge bib-badge--cited">Cited in
+                            Reports</span></li>
+                    <li class="bib-entry">Trefethen, L. N., &amp; Bau, D., III. <em>Numerical Linear Algebra</em>. SIAM,
+                        1997. <span class="bib-badge bib-badge--cited">Cited in Reports</span></li>
+                    <li class="bib-entry">Demmel, J. W. <em>Applied Numerical Linear Algebra</em>. SIAM, 1997. <span
+                            class="bib-badge bib-badge--course">Course Reference</span></li>
+                    <li class="bib-entry">Hager, W. W. <em>Applied Numerical Linear Algebra</em>. Prentice-Hall, 1988.
+                        <span class="bib-badge bib-badge--course">Course Reference</span></li>
+                    <li class="bib-entry">Datta, B. N. <em>Numerical Linear Algebra and Applications</em> (2nd ed.).
+                        SIAM, 2010. <span class="bib-badge bib-badge--course">Course Reference</span></li>
+                </ul>
+            </section>
+
+            <section class="content-section">
+                <h2 id="ref-svd" data-short-title="Matrix Analysis & SVD">2. Matrix Analysis and SVD</h2>
+                <ul class="bib-list">
+                    <li class="bib-entry">Meyer, C. D. <em>Matrix Analysis and Applied Linear Algebra</em>. SIAM, 2000.
+                        <span class="bib-badge bib-badge--course">Course Reference</span></li>
+                </ul>
+            </section>
+
+            <section class="content-section">
+                <h2 id="ref-direct" data-short-title="Direct Methods & Stability">3. Direct Methods and Numerical
+                    Stability</h2>
+                <ul class="bib-list">
+                    <li class="bib-entry">Higham, N. J. <em>Accuracy and Stability of Numerical Algorithms</em> (2nd
+                        ed.). SIAM, 2002. <span class="bib-badge bib-badge--cited">Cited in Reports</span></li>
+                    <li class="bib-entry">LeVeque, R. J. <em>Finite Difference Methods for Ordinary and Partial
+                            Differential Equations: Steady-State and Time-Dependent Problems</em>. SIAM, 2007. <span
+                            class="bib-badge bib-badge--cited">Cited in Reports</span></li>
+                    <li class="bib-entry">Anderson, E., Bai, Z., Bischof, C., et al. <em>LAPACK Users' Guide</em> (3rd
+                        ed.). SIAM, 1999. <span class="bib-badge bib-badge--course">Course Reference</span></li>
+                </ul>
+            </section>
+
+            <section class="content-section">
+                <h2 id="ref-qr" data-short-title="Orthogonalization & LS">4. Orthogonalization and Least Squares</h2>
+                <ul class="bib-list">
+                    <li class="bib-entry">Ortega, J. M. <em>Numerical Analysis: A Second Course</em>. SIAM, 1990. <span
+                            class="bib-badge bib-badge--course">Course Reference</span></li>
+                </ul>
+            </section>
+
+            <section class="content-section">
+                <h2 id="ref-eig" data-short-title="Eigenvalue Problems">5. Eigenvalue Problems</h2>
+                <ul class="bib-list">
+                    <li class="bib-entry">Saad, Y. <em>Numerical Methods for Large Eigenvalue Problems</em> (Revised
+                        ed.). SIAM, 2011. <span class="bib-badge bib-badge--cited">Cited in Reports</span></li>
+                </ul>
+            </section>
+
+            <section class="content-section">
+                <h2 id="ref-iter" data-short-title="Iterative & Krylov">6. Iterative Methods and Krylov Subspaces</h2>
+                <ul class="bib-list">
+                    <li class="bib-entry">Saad, Y. <em>Iterative Methods for Sparse Linear Systems</em> (2nd ed.). SIAM,
+                        2003. <span class="bib-badge bib-badge--course">Course Reference</span></li>
+                </ul>
+            </section>
+
+            <section class="content-section">
+                <h2 id="ref-course" data-short-title="Course Materials">7. Course Lecture Notes and Assignments (MAP0201
+                    — UFRGS)</h2>
+                <ul class="resource-list">
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/tree/main/experiments/unit_01_matrix_analysis/course_material"
+                            target="_blank" rel="noopener noreferrer">Unit 1 — Norms, SVD Lecture Notes, Lista 1 &amp;
+                            TC1</a><span class="resource-tag">Unit 1</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/tree/main/experiments/unit_02_direct_methods/course_material"
+                            target="_blank" rel="noopener noreferrer">Unit 2 — Direct Methods, Lista 2 &amp;
+                            TC2</a><span class="resource-tag">Unit 2</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/tree/main/experiments/unit_03_orthogonalization"
+                            target="_blank" rel="noopener noreferrer">Unit 3 — Orthogonalization, Lista 3 &amp;
+                            TC3</a><span class="resource-tag">Unit 3</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/tree/main/experiments/unit_04_eigenvalue_problems/Computational_Work_4/docs"
+                            target="_blank" rel="noopener noreferrer">Unit 4 — Schur, QR, Power Method Notes &amp;
+                            TC4</a><span class="resource-tag">Unit 4</span></li>
+                    <li><a href="https://github.com/Ederson-Passos/computational-matrix-methods/tree/main/experiments/unit_05_iterative_methods/docs"
+                            target="_blank" rel="noopener noreferrer">Unit 5 — Iterative Methods, Convergence,
+                            Krylov/Gradient Notes &amp; TC5</a><span class="resource-tag">Unit 5</span></li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <!-- Accessible Lightbox Modal -->
+    <div id="lightbox-backdrop" class="lightbox-backdrop" aria-hidden="true">
+        <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+            <div class="lightbox-header">
+                <span id="lightbox-title">Detail View</span>
+                <button id="lightbox-close" class="btn-subtle" type="button" aria-label="Close expanded view">Close
+                    (Esc)</button>
+            </div>
+            <div id="lightbox-content" class="lightbox-content"></div>
+            <div id="lightbox-caption" class="lightbox-caption" hidden></div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>MAP0201 — Computational Matrix Methods · PPGMAP / UFRGS</span>
+            <span>Éderson Passos Silva (00318375) · Static Academic Portfolio</span>
+        </div>
+    </footer>
+
+    <script type="module" src="./assets/js/app.js"></script>
+</body>
+
+</html>
